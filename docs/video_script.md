@@ -18,7 +18,7 @@
 
 ## 0:00 to 0:30 - Opening
 
-"Hello. I am [YOUR NAME], and this is my AnalystLab Africa Week 2 Track 2 project on Maven Fuzzy Factory.
+"Hello. I am Nathan Okello, and this is my AnalystLab Africa Week 2 Track 2 project on Maven Fuzzy Factory.
 
 The company wants to understand website performance, customer behaviour, marketing sources and refunds. I analysed six supplied tables in Python, covering 472,871 sessions, 32,313 orders and 1,731 refunds. This recording follows my report and highlights six practical findings."
 
@@ -143,4 +143,4 @@ Six: schedule campaigns and support for weekday late morning and afternoon, test
 
 The notebook runs from top to bottom, and the validation script recomputes the headline numbers independently.
 
-Thank you. My name is [YOUR NAME]."
+Thank you. My name is Nathan Okello."

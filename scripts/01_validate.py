@@ -484,8 +484,17 @@ def main() -> int:
     check("Insights document has 5 to 7 insights", 5 <= len(insight_headings) <= 7, f"{len(insight_headings)} insights")
     check("Insights cover the required structure", insights_md.count("**Finding.**") == len(insight_headings) and insights_md.count("**Recommended action.**") == len(insight_headings))
 
-    cover_ok = all(token in report_md for token in ["[YOUR NAME]", "19 December 2026", "AnalystLab Africa"])
-    check("Report cover uses [YOUR NAME], date and programme", cover_ok)
+    author_match = re.search(r"^Author:\s*(.+?)\s*$", readme_md, re.MULTILINE)
+    author = author_match.group(1) if author_match else ""
+    check("README names the author", bool(author) and "[YOUR NAME]" not in author, author)
+
+    cover_ok = (
+        bool(author)
+        and f"<td>{author}</td>" in report_md
+        and "19 December 2026" in report_md
+        and "AnalystLab Africa" in report_md
+    )
+    check("Report cover names the author, date and programme", cover_ok, author)
 
     expected_report_strings = [
         "472,871 sessions", "32,313 orders", "40,025 items sold", "1,731 refunds",
@@ -515,7 +524,10 @@ def main() -> int:
     missing_insight = [token for token in insight_expected if token not in insights_md]
     check("Insights document numbers match the checked values", not missing_insight, ", ".join(missing_insight[:8]))
 
-    check("Video script includes a demo order and walkthrough timings", "DEMO_ORDER_ID = 1" in script_md and "0:00" in script_md and "[YOUR NAME]" in script_md)
+    check("Video script names the author and includes the demo order", "DEMO_ORDER_ID = 1" in script_md and "0:00" in script_md and bool(author) and author in script_md)
+
+    notebook_text = (ROOT / "notebooks" / "01_maven_eda.ipynb").read_text(encoding="utf-8")
+    check("Notebook names the author", bool(author) and author in notebook_text)
     check("KPI definitions document exists and covers conversion and revenue", all(token in definitions_md for token in ["Conversion rate", "Gross revenue", "Refund rate by product", "Pageviews per session"]))
     check("README exists", bool(readme_md), f"{len(readme_md):,} characters" if readme_md else "missing")
 
@@ -523,6 +535,9 @@ def main() -> int:
     prose_paths = [REPORTS / "eda_report.md", DOCS / "insights.md", DOCS / "video_script.md", DOCS / "kpi_definitions.md"]
     if readme_path.exists():
         prose_paths.append(readme_path)
+    placeholder_files = [path.name for path in prose_paths if "[YOUR NAME]" in path.read_text(encoding="utf-8")]
+    check("No [YOUR NAME] placeholders remain in documents", not placeholder_files, ", ".join(placeholder_files))
+
     em_dash_hits = []
     banned = [r"\bunlock\b", r"\bleverage\b", r"\bgame[- ]chang", r"\bseamless", r"\brobust insights\b", r"\bdelve\b", r"\bit'?s not .{1,40}, it'?s\b", r"\bnot just .{1,40}, but\b", r"\bdata-driven journey\b", r"\bharness\b", r"\bunleash\b", r"\bempower"]
     style_hits: list[str] = []
@@ -572,9 +587,14 @@ def main() -> int:
             all_text = "".join(page.get_text() for page in document)
             check("PDF exists and has at least 12 pages", page_count >= 12, f"{page_count} pages, {pdf_path.stat().st_size / 1024:,.0f} KB")
             compact_first = re.sub(r"\s+", "", first_page).upper()
+            compact_author = re.sub(r"\s+", "", author).upper()
             check(
-                "PDF cover includes [YOUR NAME], date and programme",
-                "[YOUR NAME]" in first_page and "19 December 2026" in first_page and "ANALYSTLABAFRICA" in compact_first,
+                "PDF cover names the author, date and programme",
+                bool(author)
+                and compact_author in compact_first
+                and "19DECEMBER2026" in compact_first
+                and "ANALYSTLABAFRICA" in compact_first
+                and "YOURNAME" not in compact_first,
             )
             check("PDF text includes the main report sections", all(token in all_text for token in ["Business problem and objectives", "Data and preparation", "Method", "Findings for the eight questions", "Statistical analysis", "Insights and recommendations", "Limitations", "How to reproduce"]))
             check("PDF contains the ten figure captions", sum(1 for index in range(1, 11) if f"Figure {index}." in all_text) == 10, "Figures 1 to 10")

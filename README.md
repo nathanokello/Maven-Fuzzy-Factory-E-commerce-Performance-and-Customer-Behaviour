@@ -2,7 +2,7 @@
 
 **AnalystLab Africa Experience Lab | Week 2 | Track 2: Data Science**
 
-Author: [YOUR NAME]  
+Author: Nathan Okello
 Date: 19 December 2026
 
 This repository contains the complete Week 2 Track 2 project for Maven Fuzzy Factory. It inspects six supplied e-commerce tables, documents data-quality decisions, answers eight exploratory questions, runs four statistical checks, and turns the results into six evidence-based recommendations for management. Everything is reproducible from the code in this repository.
@@ -195,9 +195,3 @@ WeasyPrint was tried first and failed on this Windows machine with `OSError: can
 - Gross and net revenue are not profit. Operating costs are unavailable.
 - All statistical results are associations. The 2013 versus 2014 test does not control for trend, seasonality, product launches or marketing mix. The daily traffic and orders correlation can be inflated by the shared upward trend.
 
-## What the author still needs to do
-
-- Replace `[YOUR NAME]` in `reports/eda_report.md`, `docs/video_script.md`, `notebooks/01_maven_eda.ipynb` and this README, then rerun the notebook and `scripts/02_build_report.py`.
-- Record the 7.5 minute video using the script and demo order in `docs/video_script.md`.
-- Push the local commits to GitHub and submit the assignment form.
-- Publish the LinkedIn and X posts described in the brief.

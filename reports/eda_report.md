@@ -6,7 +6,7 @@
     <p class="cover-subtitle">E-commerce performance and customer behaviour</p>
     <div class="cover-rule"></div>
     <table class="cover-meta">
-      <tr><th>Prepared by</th><td>[YOUR NAME]</td></tr>
+      <tr><th>Prepared by</th><td>Nathan Okello</td></tr>
       <tr><th>Date</th><td>19 December 2026</td></tr>
       <tr><th>Programme</th><td>AnalystLab Africa Experience Lab, Week 2</td></tr>
       <tr><th>Deliverable</th><td>Track 2: Exploratory Data Analysis</td></tr>
