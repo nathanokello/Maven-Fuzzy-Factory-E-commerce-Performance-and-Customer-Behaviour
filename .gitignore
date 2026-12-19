@@ -1,0 +1,22 @@
+# Raw and processed data
+data/
+
+# Source files supplied outside the project data folders
+/*.csv
+/AnalystLab_Africa_Week2_Batch_H_Assignment(1).pdf
+/EDA_abnalytics.iypnb
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
