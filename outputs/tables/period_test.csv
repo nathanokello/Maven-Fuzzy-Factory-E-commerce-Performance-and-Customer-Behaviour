@@ -1,0 +1,2 @@
+test,n_2013,n_2014,u_statistic,p_value,effect_size,effect_name,median_daily_revenue_2013,median_daily_revenue_2014,reason,caveat
+Mann-Whitney U,365,365,10063.5,1.099813213735969e-87,-0.8489247513604804,rank-biserial correlation,1009.8000000000001,2855.3899999999994,Daily revenue is skewed and has outliers; a rank test compares the full distributions without assuming normality.,"The test does not adjust for seasonality, product launches or the time trend."

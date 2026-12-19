@@ -1,0 +1,3 @@
+customer_order_type,orders,revenue,average_order_value,order_share
+First order,31696,1900271.71,59.953044863705195,0.9809055179030112
+Later order,617,38238.04,61.974132901134524,0.01909448209698883

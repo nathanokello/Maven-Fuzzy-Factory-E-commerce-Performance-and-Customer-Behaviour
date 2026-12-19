@@ -1,0 +1,15 @@
+issue,where,count,decision,reason
+"Missing marketing source, campaign and content",website_sessions.csv,83328,Filled each field with 'direct/unknown'; no rows dropped,The brief allows explicit labelling for direct or organic traffic. Attribution is unknown without a supplied data dictionary.
+Missing referrer,website_sessions.csv,39917,Filled with 'direct/unknown',Keeps the session in the denominator and avoids silently dropping traffic.
+Missing all four marketing fields,website_sessions.csv,39917,Grouped under 'direct/unknown',No marketing field is present; the group is labelled without inferring a specific channel.
+Missing UTM fields but a referrer is present,website_sessions.csv,43411,Grouped under 'direct/unknown'; referrer retained,The missing UTM values cannot be reconstructed from the referrer without guessing.
+Pageview rows at the spreadsheet data-row limit,website_pageviews.csv,1048575,Retained in full; treated as incomplete after 2015-01-16,"The file has exactly 1,048,575 rows and stops while sessions continue, so pageviews per session is restricted to covered sessions."
+Byte-identical duplicate refunds file,data/raw/order_item_refunds (1).csv,1,Excluded from analysis,The canonical file has the same SHA-256 hash; using both would duplicate every refund.
+Exact duplicate rows across analysis tables,All six canonical CSV files,0,No rows removed,No exact duplicate records were found.
+Duplicate primary keys,All six canonical CSV files,0,No rows removed,Every declared primary key is unique.
+Timestamps stored as text,All six canonical CSV files,1595519,Converted to pandas datetime with the supplied format,"Required for monthly, daily, weekday and hour analysis."
+Flags and identifiers read as numeric types,"sessions, orders, order_items, refunds, products",546944,Cast to integer types; flags kept as 0/1,Keeps joins exact and avoids float identifiers.
+Order revenue versus sum of item revenue,orders_mav.csv and order_items.csv,32313,Use orders.price_usd for order-level totals and item price for product totals,Maximum absolute difference per order is 0.00; the two measures reconcile.
+Refund amount versus original item price,order_item_refunds.csv and order_items.csv,1731,Use refund_amount_usd for refund value,Maximum absolute difference per refund is 0.00; every refund equals its item price.
+Refund dates after the final order date,order_item_refunds.csv,27,Retained,Refunds can occur after an order; these events are valid and are included in refund totals.
+Data dictionary not supplied,data/raw/,1,"Fields interpreted from names, units and cross-table checks",No official dictionary file was present. Interpretations and assumptions are listed in docs/data_quality_summary.md.

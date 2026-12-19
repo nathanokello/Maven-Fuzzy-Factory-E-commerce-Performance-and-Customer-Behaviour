@@ -1,0 +1,7 @@
+table,file,file_bytes,physical_data_rows,pandas_rows,row_count_difference,columns,exact_duplicate_rows,primary_key,duplicate_primary_keys,min_date,max_date,at_excel_row_limit,sha256
+sessions,website_sessions.csv,40105860,472871,472871,0,9,0,website_session_id,0,2012-03-19 08:04:00,2015-03-19 07:59:00,False,3455c1190fad5a721630fb72f7ed6988bea19c887667e759c85e1bcb3c92d67e
+pageviews,website_pageviews.csv,44601955,1048575,1048575,0,4,0,website_pageview_id,0,2012-03-19 08:04:00,2015-01-16 19:03:00,True,d62b9867a91c956e4c98c4a538f621dd648182d80ed50c6e4823430e0232aeed
+orders,orders_mav.csv,1682965,32313,32313,0,8,0,order_id,0,2012-03-19 10:42:00,2015-03-19 05:38:00,False,05c281773ac954087f4e0ec668e24d0f9b195e091f10babb0e965ad2b0854b65
+order_items,order_items.csv,1764585,40025,40025,0,7,0,order_item_id,0,2012-03-19 10:42:00,2015-03-19 05:38:00,False,a0074f7e0aa6199d13c388b213a4a03e03f4dc751edb064859d296a10641632f
+refunds,order_item_refunds.csv,66208,1731,1731,0,5,0,order_item_refund_id,0,2012-04-06 11:32:00,2015-04-01 18:11:00,False,4f0a49ba8261ff2364ec29411eb235b2f064f3485233bfc458417dfc4166988e
+products,products.csv,209,4,4,0,3,0,product_id,0,2012-03-19 08:00:00,2014-02-05 10:00:00,False,82ba722e9d83d1f6008a76df080c98d101d09013589e7a2e923cd7fdaefe8d4c

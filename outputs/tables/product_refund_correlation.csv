@@ -1,0 +1,2 @@
+method,x,y,statistic,p_value,n,caveat
+Spearman rank,Units sold,Refund rate,-0.19999999999999998,0.8,4,Only four products; the test has very low power and cannot support a general rule.

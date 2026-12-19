@@ -1,0 +1,22 @@
+check,count,expected,note,passed,_order
+website_session_id unique in sessions,0,0.0,,True,0
+website_pageview_id unique in pageviews,0,0.0,,True,1
+order_id unique in orders,0,0.0,,True,2
+order_item_id unique in order_items,0,0.0,,True,3
+order_item_refund_id unique in refunds,0,0.0,,True,4
+product_id unique in products,0,0.0,,True,5
+sessions with no order,440558,,Expected: most sessions do not order.,True,6
+orders with no matching session,0,0.0,,True,7
+orders with more than one row per session,0,0.0,,True,8
+orders with no order-item rows,0,0.0,,True,9
+order_items with no matching order,0,0.0,,True,10
+order_items with no matching product,0,0.0,,True,11
+products never sold,0,0.0,,True,12
+refunds with no matching order item,0,0.0,,True,13
+refunds with an order_id that differs from the item's order,0,0.0,,True,14
+refunds with no matching order,0,0.0,,True,15
+pageviews with no matching session,0,0.0,,True,16
+sessions up to the pageview cutoff with no pageview,0,0.0,Supports the truncation finding.,True,17
+sessions after the pageview cutoff,50915,,No pageview rows exist after 2015-01-16.,True,18
+orders after the pageview cutoff,4341,,Affected by the same coverage gap.,True,19
+maximum order-item rows on one order,2,,Orders contain one or two items.,True,20

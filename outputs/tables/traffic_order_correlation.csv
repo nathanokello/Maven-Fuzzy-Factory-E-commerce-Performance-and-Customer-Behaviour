@@ -1,0 +1,3 @@
+method,statistic,p_value,n,detail
+Spearman rank,0.9529874908277223,0.0,1096,Rank correlation; robust to the skew in daily sessions.
+Pearson,0.9559259559103207,0.0,1096,Linear correlation on the raw counts; shown for comparison.
