@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maven Fuzzy Factory: E-commerce performance and customer behaviour</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 15mm 18mm 15mm;
+  @bottom-center {
+    content: "Maven Fuzzy Factory | AnalystLab Africa Week 2 Track 2 | " counter(page) " / " counter(pages);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 8pt;
+    color: #5b6770;
+  }
+}
+@page :first { margin: 0; @bottom-center { content: none; } }
+@page cover { margin: 0; @bottom-center { content: none; } }
+html { font-size: 10.3pt; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1d2733;
+  line-height: 1.5;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.cover {
+  page: cover;
+  height: 297mm;
+  width: 210mm;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  page-break-after: always;
+  break-after: page;
+  position: relative;
+  overflow: hidden;
+}
+.cover-band {
+  background: #17324d;
+  color: #f4e9d0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9.5pt;
+  letter-spacing: 1.6pt;
+  padding: 22mm 20mm 6mm 20mm;
+}
+.cover-main {
+  padding: 26mm 20mm 0 20mm;
+  flex: 1;
+}
+.cover-kicker {
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2.2pt;
+  font-size: 9.5pt;
+  color: #b5852a;
+  margin: 0 0 6mm 0;
+}
+.cover-title {
+  font-size: 36pt;
+  line-height: 1.08;
+  margin: 0 0 4mm 0;
+  color: #17324d;
+  border: none;
+  padding: 0;
+  page-break-before: avoid;
+}
+.cover-subtitle {
+  font-size: 15pt;
+  color: #2f5d62;
+  margin: 0 0 10mm 0;
+  font-style: italic;
+}
+.cover-rule {
+  width: 38mm;
+  height: 2.2mm;
+  background: #b5852a;
+  margin-bottom: 12mm;
+}
+.cover-meta { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin: 0; }
+.cover-meta th {
+  text-align: left;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8.5pt;
+  letter-spacing: 0.8pt;
+  text-transform: uppercase;
+  color: #5b6770;
+  padding: 2.6mm 6mm 2.6mm 0;
+  border-bottom: 0.3mm solid #d9dee3;
+  width: 34mm;
+  vertical-align: top;
+}
+.cover-meta td { padding: 2.6mm 0; border-bottom: 0.3mm solid #d9dee3; background: transparent; }
+.cover-meta tr:nth-child(even) td { background: transparent; }
+.cover-meta { margin-bottom: 0; page-break-inside: avoid; }
+.cover-meta th {
+  background: transparent;
+  color: #6a7480;
+  font-weight: 600;
+  border-bottom: 0.3mm solid #d9dee3;
+  padding: 2.6mm 6mm 2.6mm 0;
+}
+.cover-foot {
+  background: #f3efe6;
+  color: #3d4954;
+  font-size: 8.8pt;
+  padding: 6mm 20mm 8mm 20mm;
+}
+h1 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17pt;
+  color: #17324d;
+  border-bottom: 0.5mm solid #b5852a;
+  padding-bottom: 2mm;
+  margin: 0 0 4mm 0;
+  page-break-before: always;
+  break-before: page;
+  page-break-after: avoid;
+}
+h2 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12.6pt;
+  color: #17324d;
+  margin: 6mm 0 2mm 0;
+  page-break-after: avoid;
+}
+h3 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10.8pt;
+  color: #2f5d62;
+  margin: 4mm 0 1.5mm 0;
+  page-break-after: avoid;
+}
+p { margin: 0 0 2.6mm 0; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 2.8mm 0; padding-left: 6mm; }
+li { margin-bottom: 1.1mm; }
+strong { color: #10263b; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8.8pt;
+  background: #f1f3f5;
+  padding: 0.2mm 0.8mm;
+  border-radius: 1mm;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: #f4f6f8;
+  border-left: 1mm solid #2f5d62;
+  padding: 2.5mm 3.5mm;
+  font-size: 8.4pt;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 2mm 0 4mm 0;
+  font-size: 8.4pt;
+  line-height: 1.32;
+  page-break-inside: avoid;
+}
+th {
+  background: #17324d;
+  color: #ffffff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 600;
+  text-align: left;
+  padding: 1.4mm 1.6mm;
+  vertical-align: bottom;
+}
+td { padding: 1.2mm 1.6mm; border-bottom: 0.25mm solid #d9dee3; vertical-align: top; }
+tr:nth-child(even) td { background: #f7f8fa; }
+td code { font-size: 7.9pt; }
+table code { white-space: nowrap; }
+td:nth-last-child(-n+2) { white-space: nowrap; }
+img {
+  display: block;
+  max-width: 100%;
+  max-height: 112mm;
+  width: auto;
+  height: auto;
+  margin: 2mm auto 1.2mm auto;
+  page-break-inside: avoid;
+}
+p > img { page-break-before: auto; }
+p > em:only-child {
+  display: block;
+  text-align: center;
+  font-size: 8.6pt;
+  color: #4b5864;
+  margin: 0 0 4mm 0;
+}
+p:has(> img) { page-break-inside: avoid; page-break-after: avoid; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cover-band">ANALYSTLAB AFRICA | WEEK 2 | TRACK 2: DATA SCIENCE</div>
+  <div class="cover-main">
+    <p class="cover-kicker">Exploratory data analysis report</p>
+    <h1 class="cover-title">Maven Fuzzy Factory</h1>
+    <p class="cover-subtitle">E-commerce performance and customer behaviour</p>
+    <div class="cover-rule"></div>
+    <table class="cover-meta">
+      <tr><th>Prepared by</th><td>[YOUR NAME]</td></tr>
+      <tr><th>Date</th><td>19 December 2026</td></tr>
+      <tr><th>Programme</th><td>AnalystLab Africa Experience Lab, Week 2</td></tr>
+      <tr><th>Deliverable</th><td>Track 2: Exploratory Data Analysis</td></tr>
+      <tr><th>Data period</th><td>19 March 2012 to 19 March 2015 (refunds to 1 April 2015)</td></tr>
+    </table>
+  </div>
+  <div class="cover-foot">Prepared from the supplied CSV files. Raw and processed data are excluded from version control.</div>
+</div>
+
+
+<main>
+<h1>1. Business problem and objectives</h1>
+<p>Maven Fuzzy Factory sells plush products online. Management wants to understand how the website performs, how customers behave, which marketing sources bring valuable visits, and where refunds weaken results. The purpose of this report is to separate the main patterns in the data from noise, quantify each pattern, and turn the findings into actions that management can test.</p>
+<p>The analysis covers <strong>472,871 sessions</strong>, <strong>32,313 orders</strong>, <strong>40,025 items sold</strong>, <strong>1,731 refunds</strong> and <strong>four products</strong>, from <strong>19 March 2012 to 19 March 2015</strong>. Refund records run to <strong>1 April 2015</strong>. Gross revenue is <strong>$1,938,509.75</strong> before refunds and <strong>$1,853,171.06</strong> after refunds.</p>
+<p><strong>Table 1. Headline figures</strong></p>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th style="text-align: right;">Result</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website sessions</td>
+<td style="text-align: right;">472,871</td>
+<td>Unique <code>website_session_id</code> values</td>
+</tr>
+<tr>
+<td>Ordering sessions</td>
+<td style="text-align: right;">32,313</td>
+<td>Unique sessions with at least one order</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td style="text-align: right;">32,313</td>
+<td>Unique <code>order_id</code> values</td>
+</tr>
+<tr>
+<td>Items sold</td>
+<td style="text-align: right;">40,025</td>
+<td>Order-item rows</td>
+</tr>
+<tr>
+<td>Gross revenue</td>
+<td style="text-align: right;">$1,938,509.75</td>
+<td>Sum of order revenue before refunds</td>
+</tr>
+<tr>
+<td>Refund count</td>
+<td style="text-align: right;">1,731</td>
+<td>Refund rows</td>
+</tr>
+<tr>
+<td>Refund value</td>
+<td style="text-align: right;">$85,338.69</td>
+<td>Sum of refund amounts</td>
+</tr>
+<tr>
+<td>Net revenue</td>
+<td style="text-align: right;">$1,853,171.06</td>
+<td>Gross revenue minus refund value</td>
+</tr>
+<tr>
+<td>Overall conversion rate</td>
+<td style="text-align: right;">6.83%</td>
+<td>Ordering sessions / sessions</td>
+</tr>
+<tr>
+<td>Average order value</td>
+<td style="text-align: right;">$59.99</td>
+<td>Mean order revenue</td>
+</tr>
+<tr>
+<td>Refund rate by units</td>
+<td style="text-align: right;">4.32%</td>
+<td>Refunded items / items sold</td>
+</tr>
+<tr>
+<td>Returning-session share</td>
+<td style="text-align: right;">16.61%</td>
+<td>Sessions flagged as returning / all sessions</td>
+</tr>
+</tbody>
+</table>
+<p>The eight questions are:</p>
+<ol>
+<li>How does revenue change over time?</li>
+<li>Which products generate the highest sales?</li>
+<li>What are the customer purchasing patterns?</li>
+<li>Which marketing channels attract the most sessions, and how well do they convert?</li>
+<li>How does traffic differ between mobile and desktop?</li>
+<li>What proportion of sessions results in orders, overall and over time?</li>
+<li>Which products have the highest refund activity?</li>
+<li>How do new and returning sessions differ?</li>
+</ol>
+<p>The scope is descriptive and statistical. Operating costs are absent, so the report does not calculate profit. The analysis reports associations and does not estimate causal effects.</p>
+<h1>2. Data and preparation</h1>
+<h2>2.1 Supplied files and row-count reconciliation</h2>
+<p>The brief lists six analysis files and a data dictionary. The six analysis files were present. <strong>No data dictionary CSV was present in <code>data/raw/</code>.</strong> Field meanings were therefore interpreted from names, dollar units and cross-table checks, and are recorded in <code>docs/data_quality_summary.md</code>. This is the main assumption in the project.</p>
+<p>A second refunds file, <code>order_item_refunds (1).csv</code>, was present in the supplied folder. Its SHA-256 hash is identical to <code>order_item_refunds.csv</code>, so it was excluded. The raw files were copied to <code>data/raw/</code> and were not edited.</p>
+<p><strong>Table 2. Row-count reconciliation</strong></p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Supplied file</th>
+<th style="text-align: right;">Physical data rows</th>
+<th style="text-align: right;">pandas rows</th>
+<th style="text-align: right;">Difference</th>
+<th style="text-align: right;">Exact duplicate rows</th>
+<th style="text-align: right;">Duplicate primary keys</th>
+<th>Minimum date</th>
+<th>Maximum date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sessions</td>
+<td><code>website_sessions.csv</code></td>
+<td style="text-align: right;">472,871</td>
+<td style="text-align: right;">472,871</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>2012-03-19</td>
+<td>2015-03-19</td>
+</tr>
+<tr>
+<td>Pageviews</td>
+<td><code>website_pageviews.csv</code></td>
+<td style="text-align: right;">1,048,575</td>
+<td style="text-align: right;">1,048,575</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>2012-03-19</td>
+<td>2015-01-16</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td><code>orders_mav.csv</code></td>
+<td style="text-align: right;">32,313</td>
+<td style="text-align: right;">32,313</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>2012-03-19</td>
+<td>2015-03-19</td>
+</tr>
+<tr>
+<td>Order items</td>
+<td><code>order_items.csv</code></td>
+<td style="text-align: right;">40,025</td>
+<td style="text-align: right;">40,025</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>2012-03-19</td>
+<td>2015-03-19</td>
+</tr>
+<tr>
+<td>Refunds</td>
+<td><code>order_item_refunds.csv</code></td>
+<td style="text-align: right;">1,731</td>
+<td style="text-align: right;">1,731</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>2012-04-06</td>
+<td>2015-04-01</td>
+</tr>
+<tr>
+<td>Products</td>
+<td><code>products.csv</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>2012-03-19</td>
+<td>2014-02-05</td>
+</tr>
+</tbody>
+</table>
+<p>The physical count is the number of newline-delimited records after the header. Every file matches the pandas row count, so none of the files was truncated during import.</p>
+<p><strong>Truncation finding.</strong> <code>website_pageviews.csv</code> has exactly <strong>1,048,575 data rows</strong>, the maximum a worksheet can hold with one header row. pandas loaded the same count. The file stops on <strong>16 January 2015</strong>, whereas sessions and orders continue to <strong>19 March 2015</strong>. There are <strong>50,915 sessions</strong> and <strong>4,341 orders</strong> after the pageview cutoff. This is consistent with the pageview file having been cut at the spreadsheet row limit. Pageviews were not used to estimate pageviews per session after the cutoff. No session rows were removed.</p>
+<h2>2.2 Keys, relationships and missing values</h2>
+<p>All six declared primary keys are unique. The key tests found:</p>
+<ul>
+<li><strong>0</strong> orders without a matching session, <strong>0</strong> order items without an order, <strong>0</strong> order items without a product, <strong>0</strong> refunds without an order item, and <strong>0</strong> pageviews without a session.</li>
+<li><strong>0</strong> products were never sold. All four products appear in order items.</li>
+<li>Each ordering session has one order, and each order has one or two item rows. <code>items_purchased</code> equals the item row count for every order.</li>
+<li>Order <code>price_usd</code> equals the sum of item <code>price_usd</code> for every order, with maximum absolute difference <strong>$0.00</strong>. Item revenue is therefore used for product totals and order revenue for order totals.</li>
+<li>Every refund amount equals the original item price, maximum absolute difference <strong>$0.00</strong>. Every refund's <code>order_id</code> also matches the item's order.</li>
+<li><strong>440,558</strong> sessions have no order. Those sessions remain in the conversion denominator.</li>
+<li><strong>50,915</strong> sessions after 16 January 2015 and <strong>4,341</strong> orders after that date have no pageview rows. All <strong>421,956</strong> sessions up to the cutoff have pageviews.</li>
+</ul>
+<p>Missing values occur only in the four marketing fields of <code>website_sessions.csv</code>:</p>
+<ul>
+<li><code>utm_source</code>, <code>utm_campaign</code> and <code>utm_content</code> are null on <strong>83,328</strong> sessions (17.62%).</li>
+<li><code>http_referer</code> is null on <strong>39,917</strong> sessions (8.44%).</li>
+<li><strong>39,917</strong> sessions have all four fields null. <strong>43,411</strong> have a referrer but no UTM values.</li>
+<li>No other table has missing values.</li>
+</ul>
+<p>The four marketing fields were filled with <strong><code>direct/unknown</code></strong>. This keeps sessions in the denominator and avoids reconstructing a channel from the referrer without a dictionary. The group includes some referrer-bearing traffic, so it is a label for incomplete attribution rather than a confirmed direct channel.</p>
+<p>A total of <strong>741</strong> orders share a timestamp with another order. They are separate orders with distinct <code>order_id</code> values and minute-level timestamps, so they were retained.</p>
+<h2>2.3 Cleaning decisions</h2>
+<p>The cleaned copies are in <code>data/processed/</code>; rows were preserved in every table.</p>
+<ul>
+<li>Timestamps were parsed from <code>m/d/yyyy H:MM</code> to datetime without timezone conversion.</li>
+<li>Identifiers and flags were cast to integers.</li>
+<li>The four missing marketing fields were labelled <code>direct/unknown</code>.</li>
+<li>Exact duplicate rows and duplicate primary keys were both zero, so none were removed.</li>
+<li>The byte-identical refunds copy was excluded before analysis.</li>
+<li>All 1,048,575 pageview rows were retained. Pageview-per-session calculations use only covered sessions.</li>
+<li>Refunds after the last order date (27 rows) were retained because refunds can follow an order.</li>
+</ul>
+<p>The full issue log, with counts, decisions and reasons, is in <code>cleaning_log.md</code>.</p>
+<h1>3. Method</h1>
+<p>The analysis was run in Python 3.14.3 with pandas, NumPy, SciPy, Matplotlib and Seaborn. Reusable code lives in <code>src/load.py</code>, <code>src/clean.py</code>, <code>src/metrics.py</code> and <code>src/plots.py</code>. The executed notebook is <code>notebooks/01_maven_eda.ipynb</code>.</p>
+<p>The method has five steps:</p>
+<ol>
+<li><strong>Inspect</strong> each raw file for rows, schema, types, missing values, duplicates, date bounds and key integrity.</li>
+<li><strong>Clean</strong> types and missing marketing labels, reconcile revenue and refunds, and write processed copies.</li>
+<li><strong>Describe</strong> each of the eight questions using aggregated tables and figures.</li>
+<li><strong>Test</strong> four statistical questions using rank and linear measures appropriate to skewed data.</li>
+<li><strong>Validate</strong> headline numbers independently and check that no data file is tracked.</li>
+</ol>
+<p><strong>KPI rules.</strong> Conversion is unique ordering sessions divided by unique sessions. Gross revenue uses <code>orders_mav.price_usd</code>; product revenue uses <code>order_items.price_usd</code>. Refund rate is refunded items divided by items sold. Revenue per session divides gross revenue by sessions, not by orders. Full definitions and caveats are in <code>docs/kpi_definitions.md</code>.</p>
+<p><strong>Time rules.</strong> Months are calendar months. March 2012 starts on the 19th and March 2015 ends on the 19th, so both are flagged as partial. All timestamps are treated as supplied; the timezone is unknown.</p>
+<p><strong>Statistical rules.</strong> Descriptive statistics report mean, median, standard deviation, quantiles and skewness. The daily traffic-to-order relationship uses Spearman rank correlation as the primary measure, with Pearson for comparison. The 2013 versus 2014 revenue comparison uses a two-sided Mann-Whitney U test and a rank-biserial effect size. Product units versus product refund rate uses Spearman correlation with n = 4. Every result is an association.</p>
+<h1>4. Findings for the eight questions</h1>
+<h2>Q1. How does revenue change over time?</h2>
+<p><strong>Definition and calculation.</strong> Gross revenue is the sum of order revenue by calendar month; order count is unique orders in the month. Average daily revenue divides monthly revenue by observed calendar days.</p>
+<p><img alt="Monthly revenue and orders" src="../outputs/figures/01_monthly_revenue_orders.png" /></p>
+<p><em>Figure 1. Monthly gross revenue and orders, March 2012 to March 2015. Bars marked with an asterisk are partial months.</em></p>
+<p><strong>Table 3. Selected monthly results</strong></p>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Status</th>
+<th style="text-align: right;">Sessions</th>
+<th style="text-align: right;">Orders</th>
+<th style="text-align: right;">Gross revenue</th>
+<th style="text-align: right;">Conversion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>March 2012</td>
+<td>Partial, starts 19 March</td>
+<td style="text-align: right;">1,879</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">$2,999.40</td>
+<td style="text-align: right;">3.19%</td>
+</tr>
+<tr>
+<td>April 2012</td>
+<td>Lowest full month</td>
+<td style="text-align: right;">3,734</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">$4,949.01</td>
+<td style="text-align: right;">2.65%</td>
+</tr>
+<tr>
+<td>December 2014</td>
+<td>Highest full month</td>
+<td style="text-align: right;">29,722</td>
+<td style="text-align: right;">2,314</td>
+<td style="text-align: right;">$144,823.02</td>
+<td style="text-align: right;">7.79%</td>
+</tr>
+<tr>
+<td>March 2015</td>
+<td>Partial, ends 19 March</td>
+<td style="text-align: right;">15,083</td>
+<td style="text-align: right;">1,254</td>
+<td style="text-align: right;">$78,951.07</td>
+<td style="text-align: right;">8.31%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation.</strong> Monthly revenue and orders trended upward across the 37 months, with month-to-month dips, reaching $144,823.02 in December 2014 before the partial final month. The first and last months cover 13 and 19 days and are not comparable with full months. The full monthly table is in <code>outputs/tables/monthly_performance.csv</code>.</p>
+<h2>Q2. Which products generate the highest sales?</h2>
+<p><strong>Definition and calculation.</strong> Product revenue is the sum of item revenue by product; units are item rows. Revenue share is product revenue divided by total item revenue.</p>
+<p><img alt="Top products by revenue" src="../outputs/figures/02_top_products_revenue.png" /></p>
+<p><em>Figure 2. Gross revenue, revenue share and units by product.</em></p>
+<p><strong>Table 4. Product performance</strong></p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th style="text-align: right;">Units</th>
+<th style="text-align: right;">Gross revenue</th>
+<th style="text-align: right;">Revenue share</th>
+<th style="text-align: right;">Refunds</th>
+<th style="text-align: right;">Refund value</th>
+<th style="text-align: right;">Refund rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Original Mr. Fuzzy</td>
+<td style="text-align: right;">24,226</td>
+<td style="text-align: right;">$1,211,057.74</td>
+<td style="text-align: right;">62.47%</td>
+<td style="text-align: right;">1,237</td>
+<td style="text-align: right;">$61,837.63</td>
+<td style="text-align: right;">5.11%</td>
+</tr>
+<tr>
+<td>The Forever Love Bear</td>
+<td style="text-align: right;">5,796</td>
+<td style="text-align: right;">$347,702.04</td>
+<td style="text-align: right;">17.94%</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">$7,738.71</td>
+<td style="text-align: right;">2.23%</td>
+</tr>
+<tr>
+<td>The Birthday Sugar Panda</td>
+<td style="text-align: right;">4,985</td>
+<td style="text-align: right;">$229,260.15</td>
+<td style="text-align: right;">11.83%</td>
+<td style="text-align: right;">301</td>
+<td style="text-align: right;">$13,842.99</td>
+<td style="text-align: right;">6.04%</td>
+</tr>
+<tr>
+<td>The Hudson River Mini bear</td>
+<td style="text-align: right;">5,018</td>
+<td style="text-align: right;">$150,489.82</td>
+<td style="text-align: right;">7.76%</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">$1,919.36</td>
+<td style="text-align: right;">1.28%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation.</strong> Original Mr. Fuzzy generated $1,211,057.74, or 62.47% of gross revenue, from 24,226 units. The remaining three products each contributed between 7.76% and 17.94% of revenue. The extract contains four products, so "top five" is the full catalogue here.</p>
+<h2>Q3. What are the customer purchasing patterns?</h2>
+<p><strong>Definition and calculation.</strong> Items per order uses <code>items_purchased</code>. Order sequence is the cumulative order count within the internal customer identifier. Weekday and hour use order timestamps as supplied.</p>
+<p><strong>Table 5. Single and multi-item orders</strong></p>
+<table>
+<thead>
+<tr>
+<th>Order type</th>
+<th style="text-align: right;">Orders</th>
+<th style="text-align: right;">Order share</th>
+<th style="text-align: right;">Gross revenue</th>
+<th style="text-align: right;">Average order value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single item</td>
+<td style="text-align: right;">24,601</td>
+<td style="text-align: right;">76.13%</td>
+<td style="text-align: right;">$1,250,207.99</td>
+<td style="text-align: right;">$50.82</td>
+</tr>
+<tr>
+<td>Multi item</td>
+<td style="text-align: right;">7,712</td>
+<td style="text-align: right;">23.87%</td>
+<td style="text-align: right;">$688,301.76</td>
+<td style="text-align: right;">$89.25</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 6. Orders by weekday</strong></p>
+<table>
+<thead>
+<tr>
+<th>Weekday</th>
+<th style="text-align: right;">Orders</th>
+<th style="text-align: right;">Order share</th>
+<th style="text-align: right;">Gross revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monday</td>
+<td style="text-align: right;">5,662</td>
+<td style="text-align: right;">17.52%</td>
+<td style="text-align: right;">$339,922.02</td>
+</tr>
+<tr>
+<td>Tuesday</td>
+<td style="text-align: right;">5,320</td>
+<td style="text-align: right;">16.46%</td>
+<td style="text-align: right;">$321,095.80</td>
+</tr>
+<tr>
+<td>Wednesday</td>
+<td style="text-align: right;">5,499</td>
+<td style="text-align: right;">17.02%</td>
+<td style="text-align: right;">$328,326.21</td>
+</tr>
+<tr>
+<td>Thursday</td>
+<td style="text-align: right;">5,414</td>
+<td style="text-align: right;">16.75%</td>
+<td style="text-align: right;">$325,364.67</td>
+</tr>
+<tr>
+<td>Friday</td>
+<td style="text-align: right;">5,571</td>
+<td style="text-align: right;">17.24%</td>
+<td style="text-align: right;">$332,927.37</td>
+</tr>
+<tr>
+<td>Saturday</td>
+<td style="text-align: right;">2,309</td>
+<td style="text-align: right;">7.15%</td>
+<td style="text-align: right;">$138,053.34</td>
+</tr>
+<tr>
+<td>Sunday</td>
+<td style="text-align: right;">2,538</td>
+<td style="text-align: right;">7.85%</td>
+<td style="text-align: right;">$152,820.34</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Weekday and hour order heatmap" src="../outputs/figures/09_weekday_hour_heatmap.png" /></p>
+<p><em>Figure 3. Orders by weekday and hour. The peak cell is outlined.</em></p>
+<p><strong>Interpretation.</strong> Average order value is $59.99 against a median of $49.99, and orders average 1.24 items. Multi-item orders are 23.87% of orders and average $89.25. Weekends carry 15.00% of orders, Friday at 11:00 is the busiest weekday-hour cell with 429 orders, and 31,696 orders are first orders for their customer identifier while 617 are later orders.</p>
+<h2>Q4. Which marketing channels attract the most sessions?</h2>
+<p><strong>Definition and calculation.</strong> Sessions are unique session identifiers. Conversion is ordering sessions divided by sessions in the group. Revenue per session is gross revenue divided by sessions. Missing UTM fields are labelled <code>direct/unknown</code>.</p>
+<p><img alt="Sessions and conversion by marketing source" src="../outputs/figures/03_sessions_conversion_by_channel.png" /></p>
+<p><em>Figure 4. Sessions and conversion rate by marketing source.</em></p>
+<p><strong>Table 7. Performance by marketing source</strong></p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align: right;">Sessions</th>
+<th style="text-align: right;">Session share</th>
+<th style="text-align: right;">Ordering sessions</th>
+<th style="text-align: right;">Conversion</th>
+<th style="text-align: right;">Gross revenue</th>
+<th style="text-align: right;">Revenue per session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gsearch</td>
+<td style="text-align: right;">316,035</td>
+<td style="text-align: right;">66.83%</td>
+<td style="text-align: right;">21,333</td>
+<td style="text-align: right;">6.75%</td>
+<td style="text-align: right;">$1,276,144.89</td>
+<td style="text-align: right;">$4.04</td>
+</tr>
+<tr>
+<td>direct/unknown</td>
+<td style="text-align: right;">83,328</td>
+<td style="text-align: right;">17.62%</td>
+<td style="text-align: right;">6,118</td>
+<td style="text-align: right;">7.34%</td>
+<td style="text-align: right;">$371,433.03</td>
+<td style="text-align: right;">$4.46</td>
+</tr>
+<tr>
+<td>bsearch</td>
+<td style="text-align: right;">62,823</td>
+<td style="text-align: right;">13.29%</td>
+<td style="text-align: right;">4,519</td>
+<td style="text-align: right;">7.19%</td>
+<td style="text-align: right;">$268,672.50</td>
+<td style="text-align: right;">$4.28</td>
+</tr>
+<tr>
+<td>socialbook</td>
+<td style="text-align: right;">10,685</td>
+<td style="text-align: right;">2.26%</td>
+<td style="text-align: right;">343</td>
+<td style="text-align: right;">3.21%</td>
+<td style="text-align: right;">$22,259.33</td>
+<td style="text-align: right;">$2.08</td>
+</tr>
+</tbody>
+</table>
+<p>Campaign, content and referrer results add detail:</p>
+<ul>
+<li><strong>Campaign:</strong> nonbrand supplies 337,615 sessions (71.40%) at 6.71% conversion. Brand supplies 41,243 sessions (8.72%) at 7.79%. Desktop-targeted supplies 5,590 sessions at 5.15%, and pilot supplies 5,095 sessions at 1.08%.</li>
+<li><strong>Content:</strong> <code>b_ad_2</code> converts at 8.86% on 7,914 sessions; <code>social_ad_1</code> converts at 1.08% on 5,095 sessions. The largest content group, <code>g_ad_1</code>, has 282,706 sessions and 6.66% conversion.</li>
+<li><strong>Referrer:</strong> <code>https://www.gsearch.com</code> appears on 351,237 sessions at 6.79% conversion; <code>https://www.bsearch.com</code> on 71,032 at 7.41%; <code>https://www.socialbook.com</code> on 10,685 at 3.21%; <code>direct/unknown</code> on 39,917 at 7.15%.</li>
+</ul>
+<p><strong>Interpretation.</strong> Gsearch supplies 66.83% of sessions and converts at 6.75%. Bsearch is much smaller but converts at 7.19%, while Socialbook converts at 3.21%. The direct/unknown group is a label for incomplete attribution, and the campaign, content and referrer patterns mirror the source-level gaps.</p>
+<h2>Q5. How does website traffic differ between mobile and desktop?</h2>
+<p><strong>Definition and calculation.</strong> Metrics use the recorded device type: sessions, ordering sessions, conversion, gross revenue and revenue per session.</p>
+<p><img alt="Device comparison" src="../outputs/figures/04_device_comparison.png" /></p>
+<p><em>Figure 5. Sessions, conversion rate and gross revenue per session by device.</em></p>
+<p><strong>Table 8. Performance by device</strong></p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th style="text-align: right;">Sessions</th>
+<th style="text-align: right;">Session share</th>
+<th style="text-align: right;">Ordering sessions</th>
+<th style="text-align: right;">Conversion</th>
+<th style="text-align: right;">Gross revenue</th>
+<th style="text-align: right;">Revenue per session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>desktop</td>
+<td style="text-align: right;">327,027</td>
+<td style="text-align: right;">69.16%</td>
+<td style="text-align: right;">27,805</td>
+<td style="text-align: right;">8.50%</td>
+<td style="text-align: right;">$1,665,757.84</td>
+<td style="text-align: right;">$5.09</td>
+</tr>
+<tr>
+<td>mobile</td>
+<td style="text-align: right;">145,844</td>
+<td style="text-align: right;">30.84%</td>
+<td style="text-align: right;">4,508</td>
+<td style="text-align: right;">3.09%</td>
+<td style="text-align: right;">$272,751.91</td>
+<td style="text-align: right;">$1.87</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation.</strong> Mobile accounts for 30.84% of sessions and 14.07% of gross revenue. Its conversion rate of 3.09% is 5.41 percentage points below desktop, and its revenue per session is $3.22 lower. The data show an association with device type and do not identify the reason for the gap.</p>
+<h2>Q6. What proportion of sessions results in orders?</h2>
+<p><strong>Definition and calculation.</strong> Overall conversion is ordering sessions divided by total sessions. Monthly conversion applies the same formula within each month. Ordering sessions are unique sessions with an order.</p>
+<p><img alt="Conversion rate over time" src="../outputs/figures/05_conversion_rate_over_time.png" /></p>
+<p><em>Figure 6. Monthly session-to-order conversion rate against the overall rate.</em></p>
+<p><strong>Interpretation.</strong> Overall, 32,313 of 472,871 sessions resulted in an order, a conversion rate of <strong>6.83%</strong>. Monthly conversion rose from 3.19% in the partial first month to a peak of 8.70% in February 2015 and was 8.31% in the partial final month. The dashed line in Figure 6 marks the overall rate of 6.83%.</p>
+<h2>Q7. Which products have the highest refund activity?</h2>
+<p><strong>Definition and calculation.</strong> Refund count is refunded items, refund value is the sum of refund amounts, and refund rate is refunded items divided by items sold. Refunds are joined to products through the order-item key.</p>
+<p><img alt="Refund rate by product" src="../outputs/figures/06_refund_rate_by_product.png" /></p>
+<p><em>Figure 7. Refund rate, refund count and refund value by product.</em></p>
+<p><strong>Table 9. Refund activity</strong></p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th style="text-align: right;">Items sold</th>
+<th style="text-align: right;">Refunds</th>
+<th style="text-align: right;">Refund rate</th>
+<th style="text-align: right;">Refund value</th>
+<th style="text-align: right;">Refund value / product revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Birthday Sugar Panda</td>
+<td style="text-align: right;">4,985</td>
+<td style="text-align: right;">301</td>
+<td style="text-align: right;">6.04%</td>
+<td style="text-align: right;">$13,842.99</td>
+<td style="text-align: right;">6.04%</td>
+</tr>
+<tr>
+<td>The Original Mr. Fuzzy</td>
+<td style="text-align: right;">24,226</td>
+<td style="text-align: right;">1,237</td>
+<td style="text-align: right;">5.11%</td>
+<td style="text-align: right;">$61,837.63</td>
+<td style="text-align: right;">5.11%</td>
+</tr>
+<tr>
+<td>The Forever Love Bear</td>
+<td style="text-align: right;">5,796</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">2.23%</td>
+<td style="text-align: right;">$7,738.71</td>
+<td style="text-align: right;">2.23%</td>
+</tr>
+<tr>
+<td>The Hudson River Mini bear</td>
+<td style="text-align: right;">5,018</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">1.28%</td>
+<td style="text-align: right;">$1,919.36</td>
+<td style="text-align: right;">1.28%</td>
+</tr>
+<tr>
+<td><strong>All products</strong></td>
+<td style="text-align: right;"><strong>40,025</strong></td>
+<td style="text-align: right;"><strong>1,731</strong></td>
+<td style="text-align: right;"><strong>4.32%</strong></td>
+<td style="text-align: right;"><strong>$85,338.69</strong></td>
+<td style="text-align: right;"><strong>4.40%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation.</strong> There were 1,731 refunded items worth $85,338.69, equal to 4.32% of items sold and 4.40% of gross revenue. Birthday Sugar Panda had the highest product refund rate at 6.04%; Original Mr. Fuzzy had the largest refund value at $61,837.63, which is 72.46% of all refund value. Products launched at different dates, so exposure periods are not equal.</p>
+<h2>Q8. How do new and returning sessions differ?</h2>
+<p><strong>Definition and calculation.</strong> Groups use <code>is_repeat_session</code>. Conversion, revenue per session and pageviews per session use the same session-level rules as earlier questions. Pageviews per session is restricted to sessions with pageview coverage.</p>
+<p><img alt="New versus returning sessions" src="../outputs/figures/08_new_vs_returning_sessions.png" /></p>
+<p><em>Figure 8. New and returning sessions: volume, conversion, revenue per session and pageviews per session.</em></p>
+<p><strong>Table 10. New and returning sessions</strong></p>
+<table>
+<thead>
+<tr>
+<th>Session type</th>
+<th style="text-align: right;">Sessions</th>
+<th style="text-align: right;">Session share</th>
+<th style="text-align: right;">Ordering sessions</th>
+<th style="text-align: right;">Conversion</th>
+<th style="text-align: right;">Gross revenue</th>
+<th style="text-align: right;">Revenue per session</th>
+<th style="text-align: right;">Pageviews per session*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New</td>
+<td style="text-align: right;">394,318</td>
+<td style="text-align: right;">83.39%</td>
+<td style="text-align: right;">26,164</td>
+<td style="text-align: right;">6.64%</td>
+<td style="text-align: right;">$1,566,274.92</td>
+<td style="text-align: right;">$3.97</td>
+<td style="text-align: right;">2.44</td>
+</tr>
+<tr>
+<td>Returning</td>
+<td style="text-align: right;">78,553</td>
+<td style="text-align: right;">16.61%</td>
+<td style="text-align: right;">6,149</td>
+<td style="text-align: right;">7.83%</td>
+<td style="text-align: right;">$372,234.83</td>
+<td style="text-align: right;">$4.74</td>
+<td style="text-align: right;">2.71</td>
+</tr>
+</tbody>
+</table>
+<p>* Pageviews per session uses 354,516 new and 67,440 returning sessions with coverage, 421,956 in total. The pageview file ends on 16 January 2015.</p>
+<p><strong>Interpretation.</strong> Returning sessions are 16.61% of traffic, convert at 7.83% against 6.64% for new sessions, and produce $4.74 per session against $3.97. Their pageviews per session are also higher on the covered subset. By customer identifier, only 617 of 32,313 orders (1.91%) are later orders, so repeat purchasing is thin even though returning sessions convert better.</p>
+<h1>5. Statistical analysis</h1>
+<h2>5.1 Descriptive statistics</h2>
+<p><strong>Table 11. Descriptive statistics</strong></p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Standard deviation</th>
+<th style="text-align: right;">Q1</th>
+<th style="text-align: right;">Q3</th>
+<th style="text-align: right;">Skewness</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order value (USD)</td>
+<td style="text-align: right;">32,313</td>
+<td style="text-align: right;">59.99</td>
+<td style="text-align: right;">49.99</td>
+<td style="text-align: right;">17.81</td>
+<td style="text-align: right;">49.99</td>
+<td style="text-align: right;">59.99</td>
+<td style="text-align: right;">1.34</td>
+<td style="text-align: right;">29.99</td>
+<td style="text-align: right;">109.98</td>
+</tr>
+<tr>
+<td>Items per order</td>
+<td style="text-align: right;">32,313</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">2.00</td>
+</tr>
+<tr>
+<td>Sessions per day</td>
+<td style="text-align: right;">1,096</td>
+<td style="text-align: right;">431.45</td>
+<td style="text-align: right;">338.00</td>
+<td style="text-align: right;">366.39</td>
+<td style="text-align: right;">201.75</td>
+<td style="text-align: right;">628.00</td>
+<td style="text-align: right;">5.28</td>
+<td style="text-align: right;">40.00</td>
+<td style="text-align: right;">5,175.00</td>
+</tr>
+<tr>
+<td>Pageviews per session*</td>
+<td style="text-align: right;">421,956</td>
+<td style="text-align: right;">2.49</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">1.80</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">7.00</td>
+</tr>
+</tbody>
+</table>
+<p>* Covered sessions only.</p>
+<p>All four measures are right-skewed. Daily sessions are the most skewed, with mean 431.45 against median 338.00 and skewness 5.28. Order value has mean $59.99 against median $49.99. These gaps support reporting medians for typical values and using totals or means for revenue and rate calculations.</p>
+<h2>5.2 Daily website traffic and orders</h2>
+<p><img alt="Daily traffic and orders" src="../outputs/figures/07_traffic_vs_orders.png" /></p>
+<p><em>Figure 9. Daily sessions and orders with a fitted linear line, 1,096 calendar days.</em></p>
+<p><strong>Table 12. Correlation between daily sessions and daily orders</strong></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Statistic</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">p-value</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spearman rank</td>
+<td style="text-align: right;">0.953</td>
+<td style="text-align: right;">1,096</td>
+<td style="text-align: right;">&lt; 0.001</td>
+<td>Primary measure; robust to skew in daily sessions</td>
+</tr>
+<tr>
+<td>Pearson</td>
+<td style="text-align: right;">0.956</td>
+<td style="text-align: right;">1,096</td>
+<td style="text-align: right;">&lt; 0.001</td>
+<td>Linear comparison</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result.</strong> Daily sessions and orders have a Spearman correlation of <strong>0.953</strong> (n = 1,096, p &lt; 0.001) and a Pearson correlation of <strong>0.956</strong> (p &lt; 0.001).</p>
+<p><strong>Assumption and limitation.</strong> Correlation assumes paired observations, which hold at the calendar-day grain. It does not assume normality, and the rank measure is used because daily sessions are skewed. Both series trend upward over the period, so the shared time trend can inflate the coefficient. The result supports an association between traffic and orders. It does not show that an extra session causes an extra order.</p>
+<h2>5.3 Sales performance across periods: 2013 versus 2014</h2>
+<p><strong>Table 13. Full-year comparison</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">2013</th>
+<th style="text-align: right;">2014</th>
+<th style="text-align: right;">Change</th>
+<th style="text-align: right;">Change (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sessions</td>
+<td style="text-align: right;">112,781</td>
+<td style="text-align: right;">233,422</td>
+<td style="text-align: right;">120,641</td>
+<td style="text-align: right;">106.97%</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td style="text-align: right;">7,447</td>
+<td style="text-align: right;">16,860</td>
+<td style="text-align: right;">9,413</td>
+<td style="text-align: right;">126.40%</td>
+</tr>
+<tr>
+<td>Gross revenue</td>
+<td style="text-align: right;">$393,247.87</td>
+<td style="text-align: right;">$1,075,612.19</td>
+<td style="text-align: right;">$682,364.32</td>
+<td style="text-align: right;">173.52%</td>
+</tr>
+<tr>
+<td>Average order value</td>
+<td style="text-align: right;">$52.81</td>
+<td style="text-align: right;">$63.80</td>
+<td style="text-align: right;">$10.99</td>
+<td style="text-align: right;">20.81%</td>
+</tr>
+<tr>
+<td>Conversion rate</td>
+<td style="text-align: right;">6.60%</td>
+<td style="text-align: right;">7.22%</td>
+<td style="text-align: right;">0.62 pp</td>
+<td style="text-align: right;">9.39%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test choice.</strong> Daily gross revenue is skewed and has outliers, so a rank-based test is more appropriate than a t-test. A two-sided Mann-Whitney U test compares 365 days in 2013 with 365 days in 2014. The effect size is the rank-biserial correlation, 2U/(n1 x n2) - 1 for 2013 versus 2014.</p>
+<p><strong>Table 14. Mann-Whitney U test</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th style="text-align: right;">n 2013</th>
+<th style="text-align: right;">n 2014</th>
+<th style="text-align: right;">U</th>
+<th style="text-align: right;">p-value</th>
+<th style="text-align: right;">Rank-biserial</th>
+<th style="text-align: right;">Median daily revenue 2013</th>
+<th style="text-align: right;">Median daily revenue 2014</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mann-Whitney U</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">10,063.5</td>
+<td style="text-align: right;">&lt; 0.001</td>
+<td style="text-align: right;">-0.849</td>
+<td style="text-align: right;">$1,009.80</td>
+<td style="text-align: right;">$2,855.39</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result.</strong> Gross revenue rose <strong>173.52%</strong> from 2013 to 2014, orders rose <strong>126.40%</strong>, sessions rose <strong>106.97%</strong>, average order value rose <strong>20.81%</strong>, and conversion rose from <strong>6.60%</strong> to <strong>7.22%</strong>. The daily revenue distribution in 2014 is higher than in 2013 (U = 10,063.5, p &lt; 0.001, rank-biserial = -0.849; the negative sign means the 2013 sample tends to be lower).</p>
+<p><strong>Assumption and limitation.</strong> Mann-Whitney assumes independent observations and an ordinal or continuous outcome. Daily revenue is discrete in cents and dependent over time, which is a limitation. The test does not control for trend, seasonality, product launches or changes in marketing mix. The result describes a difference between the two full years and does not attribute it to a specific action.</p>
+<h2>5.4 Product sales and refund rates</h2>
+<p><img alt="Units sold and refund rate by product" src="../outputs/figures/10_product_units_refund_rate.png" /></p>
+<p><em>Figure 10. Units sold against refund rate for the four products.</em></p>
+<p><strong>Table 15. Spearman correlation between units sold and refund rate</strong></p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Spearman rho</th>
+<th style="text-align: right;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Units sold versus refund rate</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">-0.200</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result.</strong> The rank correlation is <strong>-0.200</strong> with <strong>n = 4</strong> and <strong>p = 0.80</strong>. There is no reliable monotonic association in this set.</p>
+<p><strong>Assumption and limitation.</strong> Spearman correlation assumes independent paired observations. With four products, the test has very low power, and the products differ in launch date, price and time at risk. The result should not be generalised to a larger catalogue. Product-level refund rates are more useful descriptively than as evidence of a relationship.</p>
+<h1>6. Insights and recommendations</h1>
+<p>The six insights are ordered by the expected business value of the action and the directness of the available measure. Each includes a success measure. None of the findings establishes causation.</p>
+<h2>6.1 Close the mobile conversion gap</h2>
+<p><strong>Finding.</strong> Mobile accounts for 145,844 sessions (30.84%) but converts at 3.09% against 8.50% on desktop, a gap of 5.41 percentage points. Mobile revenue per session is $1.87 against $5.09, and mobile contributes 14.07% of gross revenue.</p>
+<p><strong>Evidence.</strong> Figure 5; <code>outputs/tables/device_performance.csv</code>.</p>
+<p><strong>Why it matters.</strong> Almost one in three sessions is mobile. A higher mobile completion rate could add orders from existing traffic, while the data do not show whether the gap comes from checkout friction, audience mix or another factor.</p>
+<p><strong>Recommended action.</strong> Audit the mobile product, cart and payment steps, then run a controlled checkout improvement test. Segment mobile results by source before and after the change.</p>
+<p><strong>How to judge success.</strong> Compare mobile conversion and revenue per session with the pre-test baseline after four to eight weeks. Use desktop conversion as a guardrail and track checkout errors.</p>
+<h2>6.2 Build a repeat-purchase programme</h2>
+<p><strong>Finding.</strong> Returning sessions are 16.61% of traffic, convert at 7.83% against 6.64%, and produce $4.74 per session against $3.97. Pageviews per session are 2.71 against 2.44 on covered sessions. Only 617 of 32,313 orders (1.91%) are later orders by an existing customer identifier.</p>
+<p><strong>Evidence.</strong> Figure 8; <code>outputs/tables/repeat_session_performance.csv</code>; <code>outputs/tables/customer_order_sequence.csv</code>.</p>
+<p><strong>Why it matters.</strong> Returning sessions are the higher-value segment, but repeat buying is a small part of total orders. A retention programme addresses a measured gap.</p>
+<p><strong>Recommended action.</strong> Introduce a post-purchase sequence with delivery follow-up, product care, a second-purchase prompt and a win-back message. Keep returning visitors in a separate remarketing audience and test a loyalty offer against a holdout.</p>
+<p><strong>How to judge success.</strong> Track returning-session share, conversion and revenue per session, plus the share of orders from repeat customers. Check that first-order conversion and discount cost are not worse.</p>
+<h2>6.3 Protect Original Mr. Fuzzy and investigate Birthday Sugar Panda</h2>
+<p><strong>Finding.</strong> Original Mr. Fuzzy generates $1,211,057.74 (62.47% of gross revenue) from 24,226 units and accounts for $61,837.63 (72.46%) of refund value. Birthday Sugar Panda has the highest product refund rate at 6.04%, with 301 refunds worth $13,842.99, against 4.32% overall.</p>
+<p><strong>Evidence.</strong> Figures 2 and 7; <code>outputs/tables/product_performance.csv</code>.</p>
+<p><strong>Why it matters.</strong> Revenue is concentrated in one product, and two products account for most refund value. A quality or availability problem on either product would be visible in the headline numbers.</p>
+<p><strong>Recommended action.</strong> Protect availability and page quality for Original Mr. Fuzzy. For Birthday Sugar Panda, review product descriptions, sizing, packaging and batch records where available, and test a clearer pre-purchase checklist.</p>
+<p><strong>How to judge success.</strong> Monitor units, revenue and refund rate by product each month. A useful result would be a lower Panda refund rate without a fall in its conversion or revenue.</p>
+<h2>6.4 Audit Socialbook before increasing spend</h2>
+<p><strong>Finding.</strong> Gsearch supplies 66.83% of sessions at 6.75% conversion and $4.04 revenue per session. Bsearch supplies 13.29% at 7.19% conversion and $4.28 per session. Socialbook supplies 2.26% at 3.21% conversion and $2.08 per session.</p>
+<p><strong>Evidence.</strong> Figure 4; <code>outputs/tables/channel_performance.csv</code>; <code>outputs/tables/campaign_performance.csv</code>.</p>
+<p><strong>Why it matters.</strong> Socialbook's conversion rate is less than half the overall rate of 6.83%. The channel is small enough to audit without disrupting most of the business. The direct/unknown group is not a confirmed channel and is excluded from budget conclusions.</p>
+<p><strong>Recommended action.</strong> Review Socialbook targeting, creative and landing-page match. Run a controlled budget test toward the better-converting search segment with a holdout, and track spend alongside revenue.</p>
+<p><strong>How to judge success.</strong> Compare conversion and revenue per session by source before and after the test. A useful result would be higher Socialbook conversion or better blended revenue per session without a fall in total orders.</p>
+<h2>6.5 Use full-month metrics to manage growth</h2>
+<p><strong>Finding.</strong> From 2013 to 2014, gross revenue rose 173.52% to $1,075,612.19, orders rose 126.40%, sessions rose 106.97%, average order value rose 20.81% and conversion rose from 6.60% to 7.22%. December 2014 was the highest full month at $144,823.02. The 2014 daily revenue distribution is higher than 2013 (Mann-Whitney p &lt; 0.001, rank-biserial -0.849).</p>
+<p><strong>Evidence.</strong> Figures 1 and 6; <code>outputs/tables/period_comparison.csv</code>; <code>outputs/tables/period_test.csv</code>.</p>
+<p><strong>Why it matters.</strong> Revenue growth coincided with more traffic, more orders and a higher average order value. Managing on sessions alone would miss the conversion and order-value parts of that result.</p>
+<p><strong>Recommended action.</strong> Keep experimentation in acquisition and conversion, and review performance on full-month revenue, orders, average order value and conversion. Use 2014 seasonality as a planning baseline. Exclude partial months from peak and trend claims.</p>
+<p><strong>How to judge success.</strong> Compare each full month with the same month a year earlier. A useful result would be revenue and order growth with conversion at or above the 2014 level.</p>
+<h2>6.6 Schedule around weekday demand</h2>
+<p><strong>Finding.</strong> Weekends produce 4,847 orders (15.00%); weekdays produce 27,466 (85.00%). Friday at 11:00 is the busiest weekday-hour cell with 429 orders. The 11:00 hour has 2,194 orders, followed by 15:00 with 2,188 and 12:00 with 2,172.</p>
+<p><strong>Evidence.</strong> Figure 3; <code>outputs/tables/weekday_hour_orders.csv</code>; <code>outputs/tables/hour_summary.csv</code>.</p>
+<p><strong>Why it matters.</strong> Campaign launches, support cover and stock checks can be aligned with the hours when orders are concentrated. The timezone is not documented, so the clock hours need confirmation before staffing changes.</p>
+<p><strong>Recommended action.</strong> Schedule paid campaigns, email sends and support cover for weekday late morning and afternoon. Test a small weekend promotion against a holdout before committing budget.</p>
+<p><strong>How to judge success.</strong> Compare orders, conversion and revenue by weekday and hour block over four to six weeks. A useful result would be higher weekend or off-peak conversion without lower weekday orders.</p>
+<h1>7. Limitations</h1>
+<ul>
+<li><strong>No data dictionary.</strong> Field meanings were inferred from names, units and checks. The <code>direct/unknown</code> label, the US dollar assumption and the revenue definition should be confirmed against the official dictionary.</li>
+<li><strong>Truncated pageviews.</strong> The file stops at 1,048,575 rows on 16 January 2015. Pageviews per session covers 421,956 sessions and excludes 50,915 later sessions.</li>
+<li><strong>No operating costs.</strong> <code>cogs_usd</code> is present, but operating costs are absent. Gross and net revenue are not profit.</li>
+<li><strong>Partial months.</strong> March 2012 and March 2015 are partial. They are marked and excluded from full-month peak claims.</li>
+<li><strong>No timezone.</strong> Hour-of-day results use the timestamps as recorded. Local time is unconfirmed.</li>
+<li><strong>Incomplete marketing attribution.</strong> Of 472,871 sessions, 83,328 lack UTM fields and 39,917 lack a referrer. The <code>direct/unknown</code> label mixes direct and unattributed traffic.</li>
+<li><strong>Few products.</strong> There are four products, with different launch dates and exposure periods. The product-level correlation has very low power.</li>
+<li><strong>Refund timing.</strong> Refunds run to 1 April 2015, 13 days beyond the last order. Product refund rates are not adjusted for time at risk.</li>
+<li><strong>Unobserved customers.</strong> Customer identifiers are internal, and sessions are not independent observations of people. Repeat orders are represented by 617 later orders.</li>
+<li><strong>Association, not causation.</strong> Traffic, conversion, device, source and time patterns are observational. The tests do not control for all differences between groups.</li>
+</ul>
+<h1>8. How to reproduce</h1>
+<p>The project uses Python 3.14.3 on Windows 11. The tested package versions are in <code>requirements.lock.txt</code>; minimum versions are in <code>requirements.txt</code>.</p>
+<p><strong>Windows PowerShell</strong></p>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python scripts\00_inspect.py
+python -m nbconvert --to notebook --execute --inplace notebooks\01_maven_eda.ipynb
+python scripts\01_validate.py
+python scripts\02_build_report.py
+</code></pre>
+<p><strong>macOS or Linux</strong></p>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/00_inspect.py
+python -m nbconvert --to notebook --execute --inplace notebooks/01_maven_eda.ipynb
+python scripts/01_validate.py
+python scripts/02_build_report.py
+</code></pre>
+<p>The six supplied CSV files must be placed in <code>data/raw/</code>. They are gitignored and are not stored in the repository. <code>scripts/00_inspect.py</code> writes the data-quality evidence; the notebook writes processed data, aggregated tables and figures; <code>scripts/01_validate.py</code> recomputes headline numbers independently; <code>scripts/02_build_report.py</code> converts this Markdown report to HTML and prints the PDF with Microsoft Edge or Google Chrome. WeasyPrint was attempted first on this Windows machine but could not load the required Pango library, so the browser route was used.</p>
+<p>The full output inventory is listed in <code>README.md</code>. No customer identifiers appear in the report tables or figures.</p>
+</main>
+</body>
+</html>
