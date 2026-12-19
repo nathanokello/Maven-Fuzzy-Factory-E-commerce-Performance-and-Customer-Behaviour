@@ -40,7 +40,8 @@ All figures above are recomputed independently by `scripts/01_validate.py`.
 | Seven or fewer insights | 6 insights in `docs/insights.md` and in Section 6 of the report |
 | KPI definitions | `docs/kpi_definitions.md` |
 | Video script and demo order | `docs/video_script.md` |
-| Validation script | `scripts/01_validate.py` (independent recomputation, 167 checks) |
+| Walkthrough video | Remotion source in `video/`; the rendered MP4 stays local at `video/out/maven_eda_walkthrough.mp4` and is not committed |
+| Validation script | `scripts/01_validate.py` (independent recomputation, 170 checks) |
 | Audit trail | `docs/data_quality_summary.md`, `cleaning_log.md`, `outputs/tables/row_reconciliation.csv`, `outputs/tables/relationship_checks.csv`, `outputs/tables/cleaning_decisions.csv`, `outputs/tables/column_profile.csv` |
 | Dependencies | `requirements.txt` (minimum versions), `requirements.lock.txt` (tested environment) |
 
@@ -138,7 +139,7 @@ What each step does:
 |---|---|
 | `scripts/00_inspect.py` | `docs/data_quality_summary.md`, `cleaning_log.md`, `outputs/tables/row_reconciliation.csv`, `relationship_checks.csv`, `cleaning_decisions.csv`, `column_profile.csv` |
 | Notebook | `data/processed/*.csv`, `outputs/tables/*` (including `kpis.json`), `outputs/figures/*.png` |
-| `scripts/01_validate.py` | Prints 167 independent PASS/FAIL checks and exits non-zero if any fail |
+| `scripts/01_validate.py` | Prints 170 independent PASS/FAIL checks and exits non-zero if any fail |
 | `scripts/02_build_report.py` | `reports/eda_report.html` and `reports/eda_report.pdf` through headless Microsoft Edge or Google Chrome |
 
 The notebook is self-contained: it loads from `data/raw/`, cleans in memory, and regenerates all processed tables, aggregate tables and figures. It has no stochastic modelling step, and a fixed random seed is set for reproducibility.
@@ -182,7 +183,46 @@ WeasyPrint was tried first and failed on this Windows machine with `OSError: can
     |-- clean.py
     |-- metrics.py
     `-- plots.py
+`-- video/
+    |-- README.md
+    |-- package.json
+    |-- package-lock.json
+    |-- remotion.config.ts
+    |-- tsconfig.json
+    |-- docs/
+    |   |-- storyboard.md
+    |   `-- qa_notes.md
+    |-- public/
+    |   |-- figures/                 (copies of the 10 report PNGs)
+    |   `-- audio/                   (foley cues and ATTRIBUTION.md)
+    `-- src/
+        |-- index.ts, Root.tsx, Walkthrough.tsx
+        |-- data.ts, kit.tsx, Chrome.tsx
+        `-- scenes/                  (10 section scenes)
 ```
+
+The rendered MP4 is kept local at `video/out/maven_eda_walkthrough.mp4` and is gitignored together with `video/node_modules/`.
+
+## Walkthrough video
+
+The 7 minute 30 second walkthrough is built as code in `video/` with Remotion 4 and the visual approach of the video-shotcraft template. It follows `docs/video_script.md`: captions carry the full narration verbatim, so the film works without recorded voice-over. The ten real report figures, the order-1 join demo and the report's tables and recommendations are presented on a cream paper field with the report palette (navy, cream, amber, teal).
+
+- Output: 1920x1080, 30 fps, 13,500 frames (450 s), H.264 MP4 with stereo AAC audio. Subtle UI foley only, no background music.
+- Privacy: `user_id` and `website_session_id` never appear. The demo shows order 1 with only `order_id`, `created_at_order`, `product_name`, `items_purchased` and `price_usd_order`; its on-screen snippet is a reflowed version of the script in `docs/video_script.md`.
+- All on-screen figures and wording come from the report, `outputs/tables/` and `docs/insights.md`; no causal claims are made.
+- The rendered MP4 and QA stills live in `video/out/`, which is gitignored. Only the source, audio cues with attribution and documentation are committed.
+
+To render it locally (Node.js 20 or newer; the first run downloads a small headless Chromium):
+
+```powershell
+cd video
+npm install
+npm run dev                              # optional live preview in Remotion Studio
+npx tsc --noEmit                         # type check
+npm run render -- --concurrency=3        # writes out/maven_eda_walkthrough.mp4
+```
+
+See `video/README.md` for the scene and sound map, and `video/docs/qa_notes.md` for the frame and audio checks.
 
 ## Assumptions and limitations
 
