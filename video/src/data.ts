@@ -47,58 +47,53 @@ type RawSection = {
   captions: string[];
 };
 
-const MIN_CAPTION_FRAMES = 80;
-
-/** Split a section's frame budget across captions proportional to word count,
- * with a floor so short lines stay readable. Returns cumulative integer frames. */
-const allocateFrames = (texts: string[], totalFrames: number): number[] => {
-  const weights = texts.map((t) => Math.max(1, t.trim().split(/\s+/).length));
-  const n = texts.length;
-  const fixed = new Array<boolean>(n).fill(false);
-  let durations = new Array<number>(n).fill(0);
-  let remaining = totalFrames;
-  let remainingWeight = weights.reduce((a, b) => a + b, 0);
-
-  for (let guard = 0; guard < n + 1; guard += 1) {
-    let changed = false;
-    for (let i = 0; i < n; i += 1) {
-      if (fixed[i]) continue;
-      const share = (weights[i] / remainingWeight) * remaining;
-      if (share < MIN_CAPTION_FRAMES) {
-        fixed[i] = true;
-        durations[i] = MIN_CAPTION_FRAMES;
-        remaining -= MIN_CAPTION_FRAMES;
-        remainingWeight -= weights[i];
-        changed = true;
-      }
-    }
-    if (!changed) break;
-  }
-  for (let i = 0; i < n; i += 1) {
-    if (!fixed[i]) durations[i] = (weights[i] / remainingWeight) * remaining;
-  }
-
-  // integer rounding that preserves the exact total
-  const floors = durations.map(Math.floor);
+/** Split a section's frame budget proportionally across captions.
+ * Weights are measured narration durations (seconds of speech at the
+ * baseline voice rate), so each caption stays on screen for as long as
+ * its line takes to speak, plus a small tail. Returns integer frames that
+ * sum exactly to totalFrames (largest-remainder rounding). */
+const allocateFrames = (weights: number[], totalFrames: number): number[] => {
+  const totalWeight = weights.reduce((a, b) => a + b, 0);
+  const raw = weights.map((w) => (w / totalWeight) * totalFrames);
+  const floors = raw.map(Math.floor);
   let shortfall = totalFrames - floors.reduce((a, b) => a + b, 0);
-  const order = durations
-    .map((d, i) => ({ i, frac: d - Math.floor(d) }))
+  const order = raw
+    .map((r, i) => ({ i, frac: r - Math.floor(r) }))
     .sort((a, b) => b.frac - a.frac);
   const out = [...floors];
   let k = 0;
   while (shortfall > 0) {
-    out[order[k % n].i] += 1;
+    out[order[k % weights.length].i] += 1;
     shortfall -= 1;
     k += 1;
   }
   return out;
 };
 
+/** Measured Edge TTS speech duration per caption in seconds at the -5%
+ * baseline rate (en-GB-RyanNeural), one array per section in caption order.
+ * Section time budgets are split in proportion to these measurements; the
+ * narration generator re-synthesizes each line at the section rate listed
+ * in scripts/generate_narration.py so every clip fits its caption window.
+ * Re-measure with: python scripts/generate_narration.py --measure */
+export const SPEECH_SECONDS: Record<SectionId, number[]> = {
+  opening: [8.69, 6.94, 18.55],
+  quality: [3.07, 11.06, 7.9, 8.28, 5.66, 8.81, 3.72, 10.32, 3.02],
+  method: [12.1, 10.06, 5.4, 9.67],
+  q12: [7.85, 14.98, 11.4, 13.56, 17.16, 3.41],
+  q3: [10.9, 14.54, 9.77, 3.77, 6.84, 9.26],
+  q456: [8.38, 12.58, 6.55, 9.96, 10.13, 12.82, 8.54],
+  q78: [14.4, 6.94, 9.94, 4.68, 15.14, 6.02, 9.84, 4.46],
+  stats: [3.53, 10.37, 14.28, 7.92, 8.4, 13.46, 5.14, 9.72, 4.63],
+  recs: [4.37, 10.39, 10.9, 11.14, 10.9, 7.63, 9.72],
+  close: [11.4, 7.66, 6.72, 4.2],
+};
+
 const RAW: RawSection[] = [
   {
     id: 'opening',
     start: 0,
-    end: 30,
+    end: 28,
     label: 'Opening',
     short: 'Opening',
     captions: [
@@ -109,8 +104,8 @@ const RAW: RawSection[] = [
   },
   {
     id: 'quality',
-    start: 30,
-    end: 70,
+    start: 28,
+    end: 79,
     label: 'Data quality',
     short: 'Data quality',
     captions: [
@@ -127,8 +122,8 @@ const RAW: RawSection[] = [
   },
   {
     id: 'method',
-    start: 70,
-    end: 105,
+    start: 79,
+    end: 109,
     label: 'Preparation & method',
     short: 'Method',
     captions: [
@@ -140,8 +135,8 @@ const RAW: RawSection[] = [
   },
   {
     id: 'q12',
-    start: 105,
-    end: 150,
+    start: 109,
+    end: 164,
     label: 'Q1 Revenue trend · Q2 Products',
     short: 'Q1 & Q2',
     captions: [
@@ -155,8 +150,8 @@ const RAW: RawSection[] = [
   },
   {
     id: 'q3',
-    start: 150,
-    end: 200,
+    start: 164,
+    end: 209,
     label: 'Q3 Buying patterns & demo order',
     short: 'Q3 & demo',
     captions: [
@@ -170,8 +165,8 @@ const RAW: RawSection[] = [
   },
   {
     id: 'q456',
-    start: 200,
-    end: 255,
+    start: 209,
+    end: 263,
     label: 'Q4 Channels · Q5 Device · Q6 Conversion',
     short: 'Q4 · Q5 · Q6',
     captions: [
@@ -186,8 +181,8 @@ const RAW: RawSection[] = [
   },
   {
     id: 'q78',
-    start: 255,
-    end: 305,
+    start: 263,
+    end: 318,
     label: 'Q7 Refunds · Q8 New vs returning',
     short: 'Q7 & Q8',
     captions: [
@@ -203,8 +198,8 @@ const RAW: RawSection[] = [
   },
   {
     id: 'stats',
-    start: 305,
-    end: 355,
+    start: 318,
+    end: 376,
     label: 'Statistical checks',
     short: 'Statistical checks',
     captions: [
@@ -221,8 +216,8 @@ const RAW: RawSection[] = [
   },
   {
     id: 'recs',
-    start: 355,
-    end: 425,
+    start: 376,
+    end: 426,
     label: 'Recommendations',
     short: 'Recommendations',
     captions: [
@@ -237,7 +232,7 @@ const RAW: RawSection[] = [
   },
   {
     id: 'close',
-    start: 425,
+    start: 426,
     end: 450,
     label: 'Limitations & close',
     short: 'Limits & close',
@@ -255,7 +250,11 @@ export const TOTAL_FRAMES = TOTAL_SECONDS * FPS;
 export const SECTIONS: Section[] = RAW.map((r, order) => {
   const from = r.start * FPS;
   const dur = (r.end - r.start) * FPS;
-  const allocations = allocateFrames(r.captions, dur);
+  const weights = SPEECH_SECONDS[r.id];
+  if (weights.length !== r.captions.length) {
+    throw new Error(`SPEECH_SECONDS length mismatch for ${r.id}`);
+  }
+  const allocations = allocateFrames(weights, dur);
   let cursor = from;
   const captions: Caption[] = r.captions.map((text, index) => {
     const c: Caption = {

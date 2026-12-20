@@ -190,35 +190,43 @@ WeasyPrint was tried first and failed on this Windows machine with `OSError: can
     |-- remotion.config.ts
     |-- tsconfig.json
     |-- docs/
-    |   |-- storyboard.md
+    |   |-- storyboard.md          (generated: timings, captions, cue map)
     |   `-- qa_notes.md
+    |-- scripts/
+    |   |-- copy_audio.mjs         (foley from the template checkout)
+    |   |-- build_storyboard.mjs   (regenerates docs/storyboard.md)
+    |   |-- export_captions.mjs    (caption windows for the TTS pass)
+    |   `-- generate_narration.py  (Edge TTS voice-over, one clip per caption)
     |-- public/
     |   |-- figures/                 (copies of the 10 report PNGs)
-    |   `-- audio/                   (foley cues and ATTRIBUTION.md)
+    |   `-- audio/                   (foley cues and ATTRIBUTION.md; narration/ generated locally)
     `-- src/
         |-- index.ts, Root.tsx, Walkthrough.tsx
         |-- data.ts, kit.tsx, Chrome.tsx
         `-- scenes/                  (10 section scenes)
 ```
 
-The rendered MP4 is kept local at `video/out/maven_eda_walkthrough.mp4` and is gitignored together with `video/node_modules/`.
+The rendered MP4 is kept local at `video/out/maven_eda_walkthrough.mp4` and is gitignored together with `video/node_modules/` and the generated narration clips in `video/public/audio/narration/`.
 
 ## Walkthrough video
 
-The 7 minute 30 second walkthrough is built as code in `video/` with Remotion 4 and the visual approach of the video-shotcraft template. It follows `docs/video_script.md`: captions carry the full narration verbatim, so the film works without recorded voice-over. The ten real report figures, the order-1 join demo and the report's tables and recommendations are presented on a cream paper field with the report palette (navy, cream, amber, teal).
+The 7 minute 30 second walkthrough is built as code in `video/` with Remotion 4 and the visual approach of the video-shotcraft template. It follows `docs/video_script.md` with a British male AI voice-over (Microsoft Edge TTS `en-GB-RyanNeural`, generated locally) reading the script word for word. The same script appears as 63 caption lines, so the film works with sound off too. The ten real report figures, the order-1 join demo and the report's tables and recommendations are presented on a cream paper field with the report palette (navy, cream, amber, teal).
 
-- Output: 1920x1080, 30 fps, 13,500 frames (450 s), H.264 MP4 with stereo AAC audio. Subtle UI foley only, no background music.
+- Output: 1920x1080, 30 fps, 13,500 frames (450 s), H.264 MP4 with stereo AAC audio. Narration plus subtle, ducked UI foley only; no background music.
+- Timing: captions and narration are aligned to measured speech durations inside each section's share of the 7:30. The section budgets are 0:00 Opening, 0:28 Data quality, 1:19 Method, 1:49 Q1/Q2, 2:44 Q3/demo, 3:29 Q4-Q6, 4:23 Q7/Q8, 5:18 Statistical checks, 6:16 Recommendations, 7:06 Limitations and close.
 - Privacy: `user_id` and `website_session_id` never appear. The demo shows order 1 with only `order_id`, `created_at_order`, `product_name`, `items_purchased` and `price_usd_order`; its on-screen snippet is a reflowed version of the script in `docs/video_script.md`.
 - All on-screen figures and wording come from the report, `outputs/tables/` and `docs/insights.md`; no causal claims are made.
-- The rendered MP4 and QA stills live in `video/out/`, which is gitignored. Only the source, audio cues with attribution and documentation are committed.
+- The rendered MP4, QA stills, dependencies and generated narration MP3s live in `video/out/`, `video/node_modules/` and `video/public/audio/narration/`, which are gitignored. Only the source, audio cues with attribution and documentation are committed.
 
 To render it locally (Node.js 20 or newer; the first run downloads a small headless Chromium):
 
 ```powershell
 cd video
 npm install
+node scripts/copy_audio.mjs "D:/path/to/video-shotcraft-main"   # template foley cues (not committed)
+..\.venv\Scripts\python.exe scripts\generate_narration.py        # needs: pip install edge-tts
 npm run dev                              # optional live preview in Remotion Studio
-npx tsc --noEmit                         # type check
+npm run typecheck                        # type check
 npm run render -- --concurrency=3        # writes out/maven_eda_walkthrough.mp4
 ```
 

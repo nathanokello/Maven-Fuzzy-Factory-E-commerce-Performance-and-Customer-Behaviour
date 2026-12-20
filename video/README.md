@@ -4,29 +4,35 @@ Code-built 7 minute 30 second walkthrough of the Maven Fuzzy Factory project, bu
 
 - **Composition:** `Walkthrough`, 1920 x 1080, 30 fps, 13,500 frames (450 s).
 - **Look:** report brand on a warm cream paper field with a faint dot grid. Deep-navy panels, amber and gold accents, teal for positive or secondary emphasis, coral for cautions. Georgia headings and captions, Segoe UI interface text, Consolas for code and field names.
-- **Narration:** none recorded. The full script from `docs/video_script.md` is carried by 63 on-screen captions (1,046 words, about 139 words per minute), split across the same ten sections and start times as the script.
-- **Sound:** subtle event-pinned foley only. There is no background music.
+- **Narration:** a British male AI voice (Microsoft Edge neural TTS, `en-GB-RyanNeural`) reads the script from `docs/video_script.md` word for word. The voice-over is generated locally as one clip per caption and pinned to the caption's start frame. The same 63 captions carry the full script on screen so the film also works muted.
+- **Pacing:** each section keeps its share of the 7:30, and caption windows are proportional to measured speech durations. Section narration rates range from +18% to +30% over the measured baseline so every line fits its window without clipping; clips end at least two frames before the next caption starts.
+- **Sound:** subtle event-pinned foley only, mixed at 0.6x under the voice. There is no background music.
 - **Privacy:** `user_id` and `website_session_id` never appear on screen. The order-1 demo shows only the five display columns from the script.
 
-The rendered MP4 is **not committed**. It stays local at `video/out/maven_eda_walkthrough.mp4`; `video/out/`, `video/node_modules/`, the copied foley MP3s and `npm-install.log` are gitignored.
+The rendered MP4 is **not committed**. It stays local at `video/out/maven_eda_walkthrough.mp4`. `video/out/`, `video/node_modules/`, `video/npm-install.log`, the copied foley MP3s and the generated narration MP3s in `video/public/audio/narration/` are gitignored.
 
 ## Render locally
 
-Requires Node.js 20 or newer (built and rendered with Node 24.14.1 and npm 11.11.0). The first render downloads a headless Chromium for Remotion.
+Requires Node.js 20 or newer (built and rendered with Node 24.14.1 and npm 11.11.0) and Python with `edge-tts` (`pip install edge-tts`) plus internet access for the narration. The first render downloads a headless Chromium for Remotion.
 
 ```powershell
 cd video
 npm install
 
-# Copy the foley cues from the video-shotcraft template (not committed, see Audio below)
+# 1. Foley cues from the video-shotcraft template (not committed)
 node scripts/copy_audio.mjs "D:/path/to/video-shotcraft-main"
 
-npx tsc --noEmit
+# 2. Voice-over: one clip per caption, fitted to the caption windows in src/data.ts
+#    (from the repo root venv; any Python with edge-tts works)
+..\.venv\Scripts\python.exe scripts\generate_narration.py
+
+# 3. Type check and render
+npm run typecheck
 npm run render -- --concurrency=3     # out/maven_eda_walkthrough.mp4 (H.264, CRF 19, yuv420p, 192k AAC)
 npm run dev                           # optional live preview in Remotion Studio
 ```
 
-`npm run render` already passes `--codec=h264 --crf=19 --pixel-format=yuv420p --audio-bitrate=192k`. On a machine with limited RAM, keep `--concurrency=3`. Single still frames for review:
+`npm run render` already passes `--codec=h264 --crf=19 --pixel-format=yuv420p --audio-bitrate=192k`. On a machine with limited RAM keep `--concurrency=3`. Single still frames for review:
 
 ```powershell
 npx remotion still src/index.ts Walkthrough out/qa/f0001500.png --frame=1500
@@ -34,41 +40,62 @@ npx remotion still src/index.ts Walkthrough out/qa/f0001500.png --frame=1500
 
 The figure copies in `public/figures/` are byte-identical copies of `outputs/figures/*.png` from the report build.
 
+## Voice-over pipeline
+
+1. `src/data.ts` holds the 63 caption texts verbatim from `docs/video_script.md`, ten section budgets, and `SPEECH_SECONDS`, the measured speaking time of every caption at the baseline TTS rate (-5%).
+2. Caption windows are allocated in proportion to `SPEECH_SECONDS` inside each section's frame budget.
+3. `scripts/export_captions.mjs` writes the caption windows to `out/captions.json`.
+4. `scripts/generate_narration.py` synthesizes each caption with `edge-tts` at its section rate (`SECTION_RATES` in the script), writes `public/audio/narration/s<section>_<index>.mp3`, and re-synthesizes any line that still runs past its window minus two frames. Three spoken-form substitutions apply to the audio only: `direct/unknown` is read "direct or unknown", `Gsearch` is "G search" and `Bsearch` is "B search". On-screen captions are untouched.
+5. `src/Walkthrough.tsx` mounts every narration clip at its caption's first frame and every foley cue at its registered frame, pinning narration and foley to the same timeline.
+
+To retime captions or change the voice, measure first and rebuild the timing table:
+
+```powershell
+node scripts/export_captions.mjs
+..\.venv\Scripts\python.exe scripts\generate_narration.py --measure   # writes out/narration_measure.json
+node scripts/build_storyboard.mjs                                     # refresh docs/storyboard.md
+```
+
+The MP3s are third-party TTS output and are not committed. `NARRATION_VOICE` overrides the voice (any Edge TTS voice, e.g. `en-GB-ThomasNeural`).
+
 ## Source map
 
 | File | Role |
 |---|---|
 | `src/index.ts` | Remotion entry point (`registerRoot`). |
 | `src/Root.tsx` | Registers the single `Walkthrough` composition. |
-| `src/data.ts` | Single source of truth for timing: ten sections, 63 captions, frame allocation with an 80-frame minimum per caption. `rel(id, i)` returns a caption's frame offset inside its section. |
+| `src/data.ts` | Single source of truth for timing: ten sections, 63 captions, `SPEECH_SECONDS`, proportional caption allocation, `rel(id, i)` for phase offsets. |
 | `src/kit.tsx` | Colours, fonts, easing helpers and shared components: `Stage`, `Panel`, `FigureCard`, `Rail`, `StatCard`, `Chip`, `Kicker`, icons. |
 | `src/Chrome.tsx` | Paper background, persistent header and section progress rail, and the deep-navy caption band. |
 | `src/scenes/*.tsx` | One component per section; phases inside a scene are separate `<Sequence>` windows aligned to caption starts. |
-| `src/Walkthrough.tsx` | Composes the background, scene sequences, persistent chrome, caption band, and the declarative 46-cue SFX list. Audio is never embedded inside scene components. |
-| `scripts/copy_audio.mjs` | Copies the template foley MP3s into `public/audio/` from a local video-shotcraft checkout. |
-| `docs/storyboard.md` | Section-by-section shot list, on-screen numbers, phase timing and SFX cue table. |
-| `docs/qa_notes.md` | Type check, still-frame review log, audio and render checks. |
+| `src/Walkthrough.tsx` | Composes background, scene sequences, persistent chrome, caption band, the 46-cue foley list and the narration list. Audio is never embedded inside scene components. |
+| `scripts/copy_audio.mjs` | Copies template foley MP3s into `public/audio/`. |
+| `scripts/export_captions.mjs` | Exports caption texts and frame windows for the narration generator. |
+| `scripts/generate_narration.py` | Edge TTS voice-over generator; `--measure` measures baseline speech durations. |
+| `scripts/build_storyboard.mjs` | Regenerates `docs/storyboard.md` from `src/data.ts` and the cue registry. |
+| `docs/storyboard.md` | Generated section-by-section shot list, caption windows and sound cue table. |
+| `docs/qa_notes.md` | Type check, still-frame review, narration fit, audio and render checks. |
 
 ## Section timing
 
-All times match `docs/video_script.md`; captions inside a section are allocated in proportion to word count with an 80-frame floor.
+All sections keep the script's 7:30 total; times differ slightly from the guide marks in `docs/video_script.md` because caption windows follow measured speech.
 
 | # | Section | Seconds | Frames | Captions | Scene content |
 |---|---|---|---|---|---|
-| 01 | Opening | 0 to 30 | 0 to 900 | 3 | Title card, then brief, data scale, and six practical findings |
-| 02 | Data quality | 30 to 70 | 900 to 2100 | 9 | Row-count reconciliation, pageview coverage timeline, documented assumptions |
-| 03 | Preparation and method | 70 to 105 | 2100 to 3150 | 4 | Five-step pipeline, no rows dropped, direct/unknown, eight questions, gross vs net |
-| 04 | Q1 revenue and Q2 products | 105 to 150 | 3150 to 4500 | 6 | Figure 01 with trend stats, then Figure 02 with concentration stats |
-| 05 | Q3 buying patterns and demo | 150 to 200 | 4500 to 6000 | 6 | Figure 09 with order-value stats, then typed order-1 join cell and result |
-| 06 | Q4 channels, Q5 device, Q6 conversion | 200 to 255 | 6000 to 7650 | 7 | Figures 03, 04 and 05 with channel, device and conversion cards |
-| 07 | Q7 refunds, Q8 new vs returning | 255 to 305 | 7650 to 9150 | 8 | Figure 06 with refund cards, then Figure 08 with returning-session cards |
-| 08 | Statistical checks | 305 to 355 | 9150 to 10650 | 9 | Four-check table plus navy focus panel that advances with the narration |
-| 09 | Recommendations | 355 to 425 | 10650 to 12750 | 7 | Index rail of six titles plus intro card, then one evidence/action/judge card per recommendation |
-| 10 | Limitations and close | 425 to 450 | 12750 to 13500 | 4 | Six limit tiles and two notes, reproducibility strip, sign-off with author and date |
+| 01 | Opening | 0 to 28 | 0 to 840 | 3 | Title card, then four business questions, then brief, scale cards and six practical findings |
+| 02 | Data quality | 28 to 79 | 840 to 2370 | 9 | Row-count reconciliation, coverage bar and timeline, documented assumptions |
+| 03 | Preparation and method | 79 to 109 | 2370 to 3270 | 4 | Five-step pipeline, no rows dropped, direct/unknown, eight questions, gross vs net |
+| 04 | Q1 Revenue trend and Q2 Products | 109 to 164 | 3270 to 4920 | 6 | Figure 01 with trend and growth stats, then Figure 02 with concentration stats |
+| 05 | Q3 Buying patterns and order-1 demo | 164 to 209 | 4920 to 6270 | 6 | Figure 09 with order-value stats, then typed order-1 join cell and result |
+| 06 | Q4 channels, Q5 device, Q6 conversion | 209 to 263 | 6270 to 7890 | 7 | Figures 03, 04 and 05 with channel, device and conversion cards |
+| 07 | Q7 refunds, Q8 new vs returning | 263 to 318 | 7890 to 9540 | 8 | Figure 06 with refund cards, then Figure 08 with returning-session cards |
+| 08 | Statistical checks | 318 to 376 | 9540 to 11280 | 9 | Four-check table and navy focus panel tracking the narration |
+| 09 | Recommendations | 376 to 426 | 11280 to 12780 | 7 | Index rail of six titles plus intro card, then one evidence/action/judge card per recommendation |
+| 10 | Limitations and close | 426 to 450 | 12780 to 13500 | 4 | Six limit tiles and two notes, reproducibility strip, sign-off with author and date |
 
 ## Demo order and privacy
 
-The demo phase of section 05 (frames 5325 to 6000) shows a notebook cell that reads only `orders`, `order_items` and `products`, and the joined display table for **order 1**:
+The demo phase of section 05 (frames 5783 to 6270) shows a notebook cell that reads only `orders`, `order_items` and `products`, and the joined display table for **order 1**:
 
 | Field | Value shown |
 |---|---|
@@ -88,6 +115,6 @@ The on-screen snippet is the script's query from `docs/video_script.md` reflowed
 
 ## Audio
 
-The nine cues used by the film are `transition-soft`, `swoosh-quick`, `whoosh-big`, `pop`, `click-camera`, `keyboard`, `riser-cine`, `impact-cine` and `sparkle`. They are copied unchanged from `video-shotcraft-main/template/public/audio/` and mounted with modest volumes (0.20 to 0.44) against local frame offsets; see the cue table in `docs/storyboard.md`.
-
-**Licensing note:** `public/audio/ATTRIBUTION.md` is the template's historical record. Four of the cues used here (`swoosh-quick`, `transition-soft`, `click-camera`, `impact-cine`) cite Mixkit entries; the records for `keyboard`, `riser-cine`, `sparkle`, `whoosh-big` and `pop` are marked in that file as unverified or source-unknown ("verify or replace before publishing"). The MP3s are excluded from this repository, and the local render is for review. Before the film is posted publicly, verify or replace those five cues, for example with Freesound assets following the template's `references/sfx-sourcing.md`, then re-render. No background music is used.
+- **Voice:** 63 clips (`public/audio/narration/s01_01.mp3` to `s10_04.mp3`), generated at section rates +18% to +30% over the -5% measured baseline with `en-GB-RyanNeural`. All clips end before the next caption; five short lines needed an extra +3% to +4% to fit their windows. Details in `out/narration_manifest.json`.
+- **Foley:** the nine files used are `transition-soft`, `swoosh-quick`, `whoosh-big`, `pop`, `click-camera`, `keyboard`, `riser-cine`, `impact-cine` and `sparkle`, copied unchanged from `video-shotcraft-main/template/public/audio/` and mounted at 0.6x their registered volumes (effective 0.12 to 0.26). No background music is used.
+- **Licensing note:** `public/audio/ATTRIBUTION.md` is the template's historical record. Four of the foley files (`swoosh-quick`, `transition-soft`, `click-camera`, `impact-cine`) cite Mixkit entries; the records for `keyboard`, `riser-cine`, `sparkle`, `whoosh-big` and `pop` are marked there as unverified or source-unknown ("verify or replace before publishing"). The MP3s are excluded from this repository, and the local render is for review. Before the film is posted publicly, verify or replace those five foley cues (for example with Freesound assets following the template's `references/sfx-sourcing.md`), then re-render. The voice-over itself is generated by Microsoft Edge's TTS service; check its terms for your intended publication as well.

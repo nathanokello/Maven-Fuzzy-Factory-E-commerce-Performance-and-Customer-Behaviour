@@ -25,6 +25,7 @@ Thumbs.db
 video/node_modules/
 video/out/
 video/npm-install.log
+video/public/audio/narration/
 
 # Template foley cues (copied locally by video/scripts/copy_audio.mjs; see ATTRIBUTION.md)
 video/public/audio/*.mp3

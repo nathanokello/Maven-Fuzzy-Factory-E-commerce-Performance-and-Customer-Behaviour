@@ -14,13 +14,28 @@ import { RecsScene } from './scenes/RecsScene';
 import { StatsScene } from './scenes/StatsScene';
 
 /* ------------------------------------------------------------------ */
-/* Sound design: subtle transitions and foley only, no music bed.      */
-/* Every cue is pinned to a visible action (frame numbers are local to */
-/* the scene's start unless stated). Cues are declarative and mounted  */
-/* at the bottom of the timeline; scene components never embed audio.  */
+/* Sound design: caption-aligned voice-over plus subtle foley only.   */
+/* No background music. Narration clips are generated locally by       */
+/* scripts/generate_narration.py (one clip per caption, named          */
+/* s<section>_<index>.mp3); each is pinned to its caption's start and  */
+/* trimmed to its caption window. Foley cues are pinned to visible     */
+/* actions (frame numbers are absolute) and sit lower under the voice. */
 /* ------------------------------------------------------------------ */
 
 type Cue = { at: number; src: string; volume: number; durationInFrames: number };
+
+const SFX_GAIN = 0.6; // duck the foley under the voice-over
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+const NARRATION: Cue[] = SECTIONS.flatMap((section) =>
+  section.captions.map((c) => ({
+    at: c.from,
+    src: `narration/s${pad2(section.order + 1)}_${pad2(c.index + 1)}.mp3`,
+    volume: 1,
+    durationInFrames: c.dur,
+  })),
+);
 
 const scene = (id: SectionId) => SEC[id].from;
 const cap = (id: SectionId, index: number): number => SEC[id].captions[index].from;
@@ -139,10 +154,17 @@ const SCENE_COMPONENTS: Record<SectionId, React.FC> = {
 export const Walkthrough: React.FC = () => {
   return (
     <Background>
-      {/* subtle foley only; no BGM by brief */}
+      {/* narration: one clip per caption, pinned to the caption start */}
+      {NARRATION.map((cue, i) => (
+        <Sequence key={`vo-${i}`} from={cue.at} durationInFrames={cue.durationInFrames}>
+          <Audio src={staticFile(`audio/${cue.src}`)} volume={cue.volume} />
+        </Sequence>
+      ))}
+
+      {/* subtle foley, ducked under the narration; no BGM by brief */}
       {SFX.map((cue, i) => (
         <Sequence key={`sfx-${i}`} from={cue.at} durationInFrames={cue.durationInFrames}>
-          <Audio src={staticFile(`audio/${cue.src}`)} volume={cue.volume} />
+          <Audio src={staticFile(`audio/${cue.src}`)} volume={cue.volume * SFX_GAIN} />
         </Sequence>
       ))}
 

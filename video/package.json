@@ -5,6 +5,9 @@
   "description": "Remotion walkthrough film for the Maven Fuzzy Factory EDA project, built with the video-shotcraft pipeline.",
   "scripts": {
     "setup:audio": "node scripts/copy_audio.mjs",
+    "captions": "node scripts/export_captions.mjs",
+    "narration": "node scripts/export_captions.mjs && python scripts/generate_narration.py",
+    "storyboard": "node scripts/build_storyboard.mjs",
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Walkthrough out/maven_eda_walkthrough.mp4 --codec=h264 --crf=19 --pixel-format=yuv420p --audio-bitrate=192k",
     "still": "remotion still src/index.ts Walkthrough",
